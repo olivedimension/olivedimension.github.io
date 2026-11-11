@@ -1,0 +1,47 @@
+# olivedimension.github.io
+
+Personal site for **Olive Liu** — Technical Product Manager working on platform and API integrations: marketplace, ads, and catalog data syndication in eCommerce SaaS.
+
+Live at **https://olivedimension.github.io**
+
+---
+
+## How it's built
+
+Plain HTML, CSS, and JavaScript. No framework, no build step, no dependencies. Open `index.html` in a browser and it runs.
+
+```
+index.html     page shell
+content.js     all content, as structured data
+styles.css     design tokens and layout
+app.js         renders the page from content.js
+images/        photography
+```
+
+### Content as data
+
+Every case study, skill, and bio paragraph lives in `content.js` as a structured, tagged object rather than as markup. Case studies are objects with `id`, `tags`, `meta`, and a `body` array of typed blocks, which `app.js` renders.
+
+That choice is what makes the next part possible.
+
+### Audience-aware links
+
+The site isn't one page for everyone. A `VARIANTS` map at the bottom of `content.js` defines tailored versions reachable at `?for=<name>` — each can set a greeting, reorder or hide case studies, and swap the opening line.
+
+Because content is data, a variant is a filter and an ordering, not a forked copy. There's one source of truth.
+
+A variant may only reorder, select, and re-word content that already exists in the file. It never generates a new claim to better match a reader.
+
+### Accessibility
+
+Every text-on-color pairing in the design is contrast-checked against WCAG AA and documented in the palette block at the top of `styles.css`. The lowest ratio on the page is 9.5:1 against a 4.5:1 requirement.
+
+---
+
+## Running it locally
+
+Download or clone, then open `index.html`. That's the whole setup.
+
+---
+
+© Olive Liu
