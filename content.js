@@ -54,8 +54,8 @@ const PROFILE = {
   // Square crop works best. Put the file in an images/ folder and
   // point photo at it, e.g. "images/profile.jpg". Set photo to ""
   // to remove the slot entirely.
-  photo: "[[TODO: profile photo — e.g. images/profile.jpg]]",
-  photoAlt: "[[TODO: describe the photo, plainly]]",
+  photo: "images/profile.jpg",
+  photoAlt: "Olive Liu, wearing dark-framed glasses, resting her head on one hand.",
 };
 
 const LEDE =
