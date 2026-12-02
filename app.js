@@ -42,8 +42,9 @@
     { id: "highlights", n: "01", label: "Highlights" },
     { id: "work",       n: "02", label: "Work" },
     { id: "about",      n: "03", label: "About Me" },
-    { id: "journey",    n: "04", label: "Journey" },
-    { id: "outside",    n: "05", label: "Outside Work" },
+    { id: "path",       n: "04", label: "My eCommerce Journey" },
+    { id: "journey",    n: "05", label: "Journey" },
+    { id: "outside",    n: "06", label: "Outside Work" },
   ];
   const TAB_IDS = TABS.map((t) => t.id);
 
@@ -376,6 +377,110 @@
     return p;
   }
 
+  /* ---------- eCommerce journey drawings ----------
+     Simple line drawings, 200×140. Strokes use currentColor so
+     they follow light/dark mode; fills use palette tokens. */
+  const ART = {
+    store:
+      '<svg viewBox="0 0 200 140" aria-hidden="true">' +
+      '<line class="ground" x1="8" y1="120" x2="192" y2="120"/>' +
+      '<rect class="ln" x="40" y="56" width="100" height="64"/>' +
+      [0,1,2,3,4,5,6,7].map(function (i) {
+        return '<rect class="' + (i % 2 ? "f-cyan" : "f-aqua") + '" x="' + (34 + 14 * i) + '" y="40" width="14" height="16"/>';
+      }).join("") +
+      '<rect class="ln nofill" x="34" y="40" width="112" height="16"/>' +
+      '<path class="ln nofill" d="M34 56' + [0,1,2,3,4,5,6,7].map(function () { return " q7 8 14 0"; }).join("") + '"/>' +
+      '<rect class="ln f-ice" x="58" y="80" width="22" height="40"/>' +
+      '<circle class="dot" cx="75" cy="101" r="1.8"/>' +
+      '<rect class="ln f-ice" x="92" y="74" width="36" height="24"/>' +
+      '<line class="ln" x1="110" y1="74" x2="110" y2="98"/>' +
+      '<rect class="ln f-steel" x="148" y="98" width="24" height="22"/>' +
+      '<rect class="ln f-steel" x="152" y="78" width="18" height="20"/>' +
+      '<line class="ln" x1="160" y1="98" x2="160" y2="108"/>' +
+      '<rect class="ln f-steel" x="12" y="100" width="20" height="20"/>' +
+      '<line class="ln" x1="22" y1="100" x2="22" y2="109"/>' +
+      '</svg>',
+
+    marketplace:
+      '<svg viewBox="0 0 200 140" aria-hidden="true">' +
+      '<rect class="ln" x="34" y="18" width="156" height="110" rx="9"/>' +
+      '<line class="ln" x1="34" y1="34" x2="190" y2="34"/>' +
+      '<circle class="dot" cx="44" cy="26" r="2.4"/><circle class="dot" cx="52" cy="26" r="2.4"/><circle class="dot" cx="60" cy="26" r="2.4"/>' +
+      '<rect class="ln f-ice" x="70" y="22" width="108" height="8" rx="4"/>' +
+      [[46,42],[95,42],[144,42],[46,84],[95,84],[144,84]].map(function (c, i) {
+        var fill = ["f-aqua","f-steel","f-ice"][i % 3];
+        return '<rect class="ln" x="' + c[0] + '" y="' + c[1] + '" width="38" height="34" rx="4"/>' +
+               '<rect class="' + fill + '" x="' + (c[0] + 5) + '" y="' + (c[1] + 5) + '" width="28" height="15" rx="2"/>' +
+               '<line class="ln" x1="' + (c[0] + 5) + '" y1="' + (c[1] + 26) + '" x2="' + (c[0] + 24) + '" y2="' + (c[1] + 26) + '"/>';
+      }).join("") +
+      [48, 73, 98].map(function (y) {
+        return '<line class="accent" x1="4" y1="' + y + '" x2="24" y2="' + y + '"/>' +
+               '<path class="accent nofill" d="M18 ' + (y - 5) + ' L25 ' + y + ' L18 ' + (y + 5) + '"/>';
+      }).join("") +
+      '</svg>',
+
+    feeds:
+      '<svg viewBox="0 0 200 140" aria-hidden="true">' +
+      '<rect class="ln" x="8" y="40" width="46" height="60" rx="4"/>' +
+      '<rect class="f-cyan" x="9" y="41" width="44" height="10" rx="3"/>' +
+      [60, 70, 80, 90].map(function (y) {
+        return '<line class="ln" x1="15" y1="' + y + '" x2="47" y2="' + y + '"/>';
+      }).join("") +
+      '<line class="accent" x1="56" y1="70" x2="74" y2="70"/>' +
+      '<path class="accent nofill" d="M68 64 L75 70 L68 76"/>' +
+      [0,45,90,135].map(function (a) {
+        return '<line class="tooth" x1="100" y1="46" x2="100" y2="94" transform="rotate(' + a + ' 100 70)"/>';
+      }).join("") +
+      '<circle class="ln f-aqua" cx="100" cy="70" r="18"/>' +
+      '<circle class="ln f-ice" cx="100" cy="70" r="6"/>' +
+      [24, 55, 85, 116].map(function (y, i) {
+        var fill = ["f-aqua","f-ice","f-steel","f-aqua"][i];
+        return '<path class="accent nofill" d="M124 70 C142 70 140 ' + y + ' 158 ' + y + '"/>' +
+               '<rect class="ln ' + fill + '" x="158" y="' + (y - 10) + '" width="34" height="20" rx="4"/>' +
+               '<line class="ln" x1="165" y1="' + y + '" x2="185" y2="' + y + '"/>';
+      }).join("") +
+      '</svg>',
+  };
+
+  const ARROW =
+    '<svg viewBox="0 0 40 24" aria-hidden="true"><line x1="2" y1="12" x2="34" y2="12"/><path d="M26 4 L36 12 L26 20"/></svg>';
+
+  function panelPath() {
+    const p = el("div", "panel");
+    p.id = "panel-path";
+    if (typeof JOURNEY_MAP === "undefined") return p;
+    const sec = el("section");
+    const w = el("div", "wrap");
+
+    const h = el("div", "sec-head");
+    h.appendChild(el("h2", null, mark(JOURNEY_MAP.heading || "My eCommerce journey")));
+    w.appendChild(h);
+
+    const flow = el("ol", "path-flow");
+    (JOURNEY_MAP.stages || []).forEach((s, i) => {
+      if (i > 0) {
+        const arrow = el("li", "path-arrow", ARROW);
+        arrow.setAttribute("aria-hidden", "true");
+        flow.appendChild(arrow);
+      }
+      const card = el("li", "path-stage");
+      card.appendChild(el("div", "path-art", ART[s.art] || ""));
+      card.appendChild(el("span", "path-n mono", String(i + 1).padStart(2, "0")));
+      card.appendChild(el("h3", null, mark(s.label)));
+      card.appendChild(el("p", null, mark(s.text)));
+      if (s.period || s.org) {
+        card.appendChild(el("span", "path-when mono",
+          mark([s.period, s.org].filter(Boolean).join(" · "))));
+      }
+      flow.appendChild(card);
+    });
+    w.appendChild(flow);
+
+    sec.appendChild(w);
+    p.appendChild(sec);
+    return p;
+  }
+
   function panelJourney() {
     const p = el("div", "panel");
     p.id = "panel-journey";
@@ -562,6 +667,7 @@
     app.appendChild(panelHighlights());
     app.appendChild(panelWork());
     app.appendChild(panelAbout());
+    app.appendChild(panelPath());
     app.appendChild(panelJourney());
     app.appendChild(panelOutside());
 
