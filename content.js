@@ -43,7 +43,7 @@ const PROFILE = {
   location: "Los Angeles, CA",
   email: "liujiaxu.olive@gmail.com",
   linkedin: "https://www.linkedin.com/in/olive-liu-50385a39/",
-  linkedinLabel: "linkedin.com/in/olive-liu",
+  linkedinLabel: "linkedin.com/in/olive-liu-50385a39",
   instagram: "https://www.instagram.com/olivedimension/",
   /* Résumé button. Empty string = no button shown.
      When you're ready: put the PDF in this folder and set this to
