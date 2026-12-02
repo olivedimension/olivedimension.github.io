@@ -386,7 +386,7 @@
       '<line class="ground" x1="8" y1="120" x2="192" y2="120"/>' +
       '<rect class="ln" x="40" y="56" width="100" height="64"/>' +
       [0,1,2,3,4,5,6,7].map(function (i) {
-        return '<rect class="' + (i % 2 ? "f-cyan" : "f-aqua") + '" x="' + (34 + 14 * i) + '" y="40" width="14" height="16"/>';
+        return '<rect class="' + (i % 2 ? "f-pink" : "f-aqua") + '" x="' + (34 + 14 * i) + '" y="40" width="14" height="16"/>';
       }).join("") +
       '<rect class="ln nofill" x="34" y="40" width="112" height="16"/>' +
       '<path class="ln nofill" d="M34 56' + [0,1,2,3,4,5,6,7].map(function () { return " q7 8 14 0"; }).join("") + '"/>' +
@@ -408,7 +408,7 @@
       '<circle class="dot" cx="44" cy="26" r="2.4"/><circle class="dot" cx="52" cy="26" r="2.4"/><circle class="dot" cx="60" cy="26" r="2.4"/>' +
       '<rect class="ln f-ice" x="70" y="22" width="108" height="8" rx="4"/>' +
       [[46,42],[95,42],[144,42],[46,84],[95,84],[144,84]].map(function (c, i) {
-        var fill = ["f-aqua","f-steel","f-ice"][i % 3];
+        var fill = ["f-aqua","f-pink","f-ice"][i % 3];
         return '<rect class="ln" x="' + c[0] + '" y="' + c[1] + '" width="38" height="34" rx="4"/>' +
                '<rect class="' + fill + '" x="' + (c[0] + 5) + '" y="' + (c[1] + 5) + '" width="28" height="15" rx="2"/>' +
                '<line class="ln" x1="' + (c[0] + 5) + '" y1="' + (c[1] + 26) + '" x2="' + (c[0] + 24) + '" y2="' + (c[1] + 26) + '"/>';
@@ -434,7 +434,7 @@
       '<circle class="ln f-aqua" cx="100" cy="70" r="18"/>' +
       '<circle class="ln f-ice" cx="100" cy="70" r="6"/>' +
       [24, 55, 85, 116].map(function (y, i) {
-        var fill = ["f-aqua","f-ice","f-steel","f-aqua"][i];
+        var fill = ["f-aqua","f-pink","f-steel","f-ice"][i];
         return '<path class="accent nofill" d="M124 70 C142 70 140 ' + y + ' 158 ' + y + '"/>' +
                '<rect class="ln ' + fill + '" x="158" y="' + (y - 10) + '" width="34" height="20" rx="4"/>' +
                '<line class="ln" x1="165" y1="' + y + '" x2="185" y2="' + y + '"/>';

@@ -21,6 +21,13 @@
    on any of the aquas (1.3–1.6:1). Both are unreadable. Adding
    a new block? Copy one of the pairs above.
 
+   ── Highlight Pink #DE6FA1 — SPARINGLY ──
+   The one accent that says "look here". Black text on it is
+   6.9:1 PASS. White on it is 3.1:1 — never use white text on
+   pink. Used for: the marker under the name, the quote edge,
+   "What it taught me" labels, the active-tab dot, card hover,
+   text selection, and touches in the journey drawings.
+
    ── Pacific Cyan #068D9D — DECORATION ONLY ──
    The offset layers behind blocks, the accent bars and markers.
    White on it is only 4.0:1 and black only 5.3:1, so it carries
@@ -37,6 +44,7 @@
   --aqua-pale: #D2F5F6;   /* black text */
 
   --cyan:   #068D9D;   /* ⚠ decoration only — never under text */
+  --pink:   #DE6FA1;   /* highlight — black text only, use sparingly */
   --offset: 8px;       /* how far the cyan layer peeks out */
 
   --bg:      #FFFFFF;
@@ -91,7 +99,7 @@ footer .wrap > p:first-child{
 }
 .hlcard{ transition: box-shadow .14s ease, transform .14s ease; }
 .hlcard:hover{
-  box-shadow: calc(var(--offset) + 4px) calc(var(--offset) + 4px) 0 var(--cyan);
+  box-shadow: calc(var(--offset) + 4px) calc(var(--offset) + 4px) 0 var(--pink);
   transform: translate(-2px,-2px);
 }
 
@@ -112,7 +120,7 @@ footer .wrap > p:first-child{
   display:block;
   width:72px; height:10px;
   border-radius:var(--r-pill);
-  background:var(--cyan);
+  background:var(--pink);
   margin-top:14px;
 }
 
@@ -124,7 +132,7 @@ footer .wrap > p:first-child{
   left:50%; bottom:-7px; transform:translateX(-50%);
   width:18px; height:4px;
   border-radius:var(--r-pill);
-  background:var(--cyan);
+  background:var(--pink);
 }
 
 /* 5. Tick above each era block in the Journey. */
@@ -145,7 +153,7 @@ footer .wrap > p:first-child{
   position:absolute;
   left:0; top:0; bottom:0;
   width:9px;
-  background:var(--cyan);
+  background:var(--pink);
 }
 
 /* Offsets would collide inside tight grids, so keep them off
@@ -426,7 +434,8 @@ section{ padding:48px 0 0; }
 .era p{ color:var(--ink-2); margin:0 0 12px; max-width:68ch; font-size:0.96rem; }
 .takeaway{ background:var(--aqua-pale); border-radius:var(--r-sm); padding:17px 19px; margin-top:16px; }
 .takeaway p{ margin:0; font-size:0.94rem; }
-.takeaway .k{ display:block; margin-bottom:7px; font-size:0.59rem; font-weight:700; }
+.takeaway .k{ display:inline-block; margin-bottom:9px; font-size:0.59rem; font-weight:700;
+  background:var(--pink); color:#000; border-radius:var(--r-pill); padding:4px 11px; }
 @media (max-width:640px){ .era{ grid-template-columns:1fr; gap:9px; } }
 
 /* ---------- outside work: photo grid ---------- */
@@ -596,6 +605,7 @@ footer .wrap > p:first-child{
 .path-art .f-ice{ fill:var(--ice); }
 .path-art .f-steel{ fill:var(--steel); }
 .path-art .f-cyan{ fill:var(--cyan); }
+.path-art .f-pink{ fill:var(--pink); }
 .path-art .accent{ stroke:var(--cyan); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
 .path-art .tooth{ stroke:currentColor; stroke-width:7; }
 .path-n{
@@ -607,8 +617,12 @@ footer .wrap > p:first-child{
 .path-when{ margin-top:auto; color:var(--muted); text-transform:none; letter-spacing:0.03em; }
 .path-arrow{ display:flex; align-items:center; justify-content:center; }
 .path-arrow svg{ width:34px; height:auto; }
-.path-arrow svg *{ stroke:var(--cyan); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.path-arrow svg *{ stroke:var(--pink); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:760px){
   .path-flow{ grid-template-columns:1fr; }
   .path-arrow svg{ transform:rotate(90deg); width:28px; }
 }
+
+/* ---------- highlight pink: small touches ---------- */
+::selection{ background:var(--pink); color:#000; }
+a:hover{ text-decoration-color:var(--pink); }
