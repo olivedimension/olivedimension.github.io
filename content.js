@@ -547,6 +547,43 @@ const OUTSIDE = {
 
 
 /* ------------------------------------------------------------
+   MY ECOMMERCE JOURNEY — DRAWN  (its own tab)
+   ------------------------------------------------------------
+   Three stages, each with a simple line drawing. `art` picks the
+   drawing: "store", "marketplace" or "feeds" (drawings live in
+   app.js). Period and org come from the Journey eras below —
+   keep them in step if those change.
+------------------------------------------------------------ */
+
+const JOURNEY_MAP = {
+  heading: "My eCommerce journey",
+  stages: [
+    {
+      art: "store",
+      label: "Traditional commerce",
+      text: "Purchasing goods and merchandising them.",
+      period: "2013 – 2017",
+      org: "Newegg",
+    },
+    {
+      art: "marketplace",
+      label: "Marketplace commerce",
+      text: "Selling goods on high-traffic marketplace sites like Amazon, eBay, and Walmart.",
+      period: "2017 – 2021",
+      org: "CPO Commerce",
+    },
+    {
+      art: "feeds",
+      label: "SaaS & data feeds",
+      text: "Creating and optimizing data feeds — efficient data workflows that list items across multiple channels at scale.",
+      period: "2021 – present",
+      org: "Feedonomics → Commerce",
+    },
+  ],
+};
+
+
+/* ------------------------------------------------------------
    MY ECOMMERCE JOURNEY  (tab 4)
    ------------------------------------------------------------
    The arc, told as a progression rather than a job list.

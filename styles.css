@@ -571,3 +571,44 @@ footer .wrap > p:first-child{
   .case-body, .panel{ display:block !important; }
   body{ background:#fff; color:#000; }
 }
+
+/* ---------- eCommerce journey (drawn) ---------- */
+.path-flow{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr;
+  gap:10px; align-items:stretch;
+}
+.path-stage{
+  background:var(--surface); color:var(--ink);
+  border-radius:var(--r-lg); padding:20px 20px 22px;
+  display:flex; flex-direction:column;
+}
+.path-art{
+  background:var(--bg); border-radius:var(--r-md);
+  padding:12px; margin-bottom:16px; color:var(--ink);
+}
+.path-art svg{ display:block; width:100%; height:auto; }
+.path-art .ln{ fill:var(--bg); stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+.path-art .nofill{ fill:none; }
+.path-art .ground{ stroke:currentColor; stroke-width:2.2; stroke-linecap:round; opacity:0.45; }
+.path-art .dot{ fill:currentColor; }
+.path-art .f-aqua{ fill:var(--aqua); }
+.path-art .f-ice{ fill:var(--ice); }
+.path-art .f-steel{ fill:var(--steel); }
+.path-art .f-cyan{ fill:var(--cyan); }
+.path-art .accent{ stroke:var(--cyan); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.path-art .tooth{ stroke:currentColor; stroke-width:7; }
+.path-n{
+  align-self:flex-start; background:var(--grape); color:#fff;
+  border-radius:var(--r-pill); padding:4px 11px; font-weight:700; margin-bottom:10px;
+}
+.path-stage h3{ font-size:1.12rem; font-weight:770; letter-spacing:-0.025em; margin:0 0 8px; line-height:1.2; }
+.path-stage p{ margin:0 0 14px; font-size:0.94rem; color:var(--ink-2); }
+.path-when{ margin-top:auto; color:var(--muted); text-transform:none; letter-spacing:0.03em; }
+.path-arrow{ display:flex; align-items:center; justify-content:center; }
+.path-arrow svg{ width:34px; height:auto; }
+.path-arrow svg *{ stroke:var(--cyan); stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:760px){
+  .path-flow{ grid-template-columns:1fr; }
+  .path-arrow svg{ transform:rotate(90deg); width:28px; }
+}
