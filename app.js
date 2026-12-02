@@ -190,7 +190,17 @@
     names.appendChild(el("p", "subline mono", mark(PROFILE.subline)));
     top.appendChild(names);
 
-    if (PROFILE.photo) {
+    if (PROFILE.photo && isBlank(PROFILE.photo)) {
+      /* Placeholder slot: shown in draft, left out when live. */
+      if (IS_DRAFT) {
+        todoCount++;
+        const fig = el("div", "avatar avatar-missing");
+        fig.appendChild(el("span", "mono todo", "photo"));
+        top.appendChild(fig);
+      } else {
+        hiddenCount++;
+      }
+    } else if (PROFILE.photo) {
       const fig = el("div", "avatar");
       const img = document.createElement("img");
       img.src = PROFILE.photo;
@@ -450,11 +460,27 @@
 
     if (OUTSIDE.intro && !drop(OUTSIDE.intro)) w.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
 
-    const photos = (OUTSIDE.photos || []).filter((x) => x && x.src);
+    const photos = (OUTSIDE.photos || []).filter((x) => {
+      if (!x || !x.src) return false;
+      if (drop(x.src)) { hiddenCount++; return false; }
+      return true;
+    });
     if (photos.length) {
       const grid = el("div", "gallery");
       photos.forEach((ph) => {
         const fig = el("figure", "shot " + (ph.size || "normal"));
+
+        /* Placeholder slot (draft only — dropped above when live). */
+        if (isBlank(ph.src)) {
+          todoCount++;
+          fig.classList.add("missing");
+          const slot = el("div", "shot-missing");
+          slot.appendChild(el("span", "mono todo", "photo to add"));
+          fig.appendChild(slot);
+          if (ph.caption && !drop(ph.caption)) fig.appendChild(el("figcaption", null, mark(ph.caption)));
+          grid.appendChild(fig);
+          return;
+        }
 
         const img = document.createElement("img");
         img.loading = "lazy";

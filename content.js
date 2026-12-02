@@ -51,9 +51,11 @@ const PROFILE = {
   resumeFile: "",
 
   // Profile photo, shown on the Highlights tab next to your name.
-  // Square crop of the glasses headshot. Set photo to "" to remove it.
-  photo: "images/profile.jpg",
-  photoAlt: "Olive Liu, wearing dark-framed glasses, resting her head on one hand.",
+  // Square crop works best. Put the file in an images/ folder and
+  // point photo at it, e.g. "images/profile.jpg". Set photo to ""
+  // to remove the slot entirely.
+  photo: "[[TODO: profile photo — e.g. images/profile.jpg]]",
+  photoAlt: "[[TODO: describe the photo, plainly]]",
 };
 
 const LEDE =
@@ -478,8 +480,7 @@ const ABOUT = {
 /* ------------------------------------------------------------
    OUTSIDE WORK  (tab 5)
    ------------------------------------------------------------
-   Your photos, your captions. Nothing is pulled from Instagram
-   and nothing links to it — only what you put here is visible.
+   Your photos, your captions. Only what you put here is visible.
 
    TO ADD A PHOTO
    1. Make a folder called  images  next to index.html.
@@ -507,53 +508,31 @@ const OUTSIDE = {
 
   intro: "[[TODO: INTRO — two or three sentences in your own voice about who you are away from the job. Not a list of hobbies — the thing someone would actually remember about you. Write it the way you'd say it out loud.]]",
 
-  /* These are ~630px wide — fine at the size they render here,
-     soft if viewed large. Swapping in higher-resolution originals
-     is a drop-in: same filenames, nothing else changes.
-
-     All 13 images are in the images/ folder; five are wired up
-     below and the rest are listed under them. To swap one,
-     change the `src` filename. */
+  /* Empty slots until real photos go in. Replace each src with a
+     filename, e.g. "images/hiking.jpg". On the live site, a slot
+     whose src is still a placeholder is left out entirely. */
 
   photos: [
-    { src: "images/portrait-profile.jpg", size: "normal",
-      alt: "Olive in profile outdoors, hair tied up, wearing a sheer pale top.",
+    { src: "[[TODO: photo]]", size: "normal",
+      alt: "[[TODO: describe the shot]]",
       caption: "[[TODO: caption — one or two sentences, yours]]" },
 
-    { src: "images/citrus-salad.jpg", size: "normal",
-      alt: "An overhead shot of a plated salad — citrus segments, shaved cheese, pistachio and purple-veined leaves.",
+    { src: "[[TODO: photo]]", size: "normal",
+      alt: "[[TODO: describe the shot]]",
       caption: "[[TODO: caption]]" },
 
-    { src: "images/palms-sunset.jpg", size: "wide",
-      alt: "Palm trees in silhouette against a pink and orange Los Angeles sunset.",
-      caption: "[[TODO: caption — this is the Los Angeles one. Say something about living here.]]" },
-
-    { src: "images/rain-mural.jpg", size: "tall",
-      alt: "A street mural of a large eye, seen through a windshield covered in rain.",
+    { src: "[[TODO: photo]]", size: "wide",
+      alt: "[[TODO: describe the shot]]",
       caption: "[[TODO: caption]]" },
 
-    { src: "images/freeway-clouds.jpg", size: "normal",
-      alt: "Freeway lanes running toward a towering bank of storm clouds, palm trees along the edge.",
+    { src: "[[TODO: photo]]", size: "tall",
+      alt: "[[TODO: describe the shot]]",
+      caption: "[[TODO: caption]]" },
+
+    { src: "[[TODO: photo]]", size: "normal",
+      alt: "[[TODO: describe the shot]]",
       caption: "[[TODO: caption]]" },
   ],
-
-  /* ALSO AVAILABLE in images/ — swap any of these in above by
-     changing a `src`. All 13 extracted tiles are in the folder
-     whether or not they're shown.
-
-       portrait-glasses.jpg  the headshot (uncropped version of
-                             the profile photo)
-       chandelier.jpg        ornate lit chandelier against dark
-       cafe-interior.jpg     brick-walled cafe, black banquettes
-       risotto.jpg           creamy plated dish, close up
-       sunflowers-sky.jpg    sunflowers against a bright blue sky
-       palms-dusk.jpg        palms against deep blue dusk
-       storm-street.jpg      storm clouds over a parked street
-       clouds-overpass.jpg   heavy clouds above a freeway overpass
-
-     Not included: the coffee-and-wine-list shot — Instagram's
-     Messages button sits across the bottom of it. Send that one
-     from your phone if you want it. */
 
   /* Optional short list — things you're into, in your words.
      Delete the whole `notes` block if you'd rather not have it. */
