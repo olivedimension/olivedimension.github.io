@@ -42,9 +42,8 @@
     { id: "highlights", n: "01", label: "Highlights" },
     { id: "work",       n: "02", label: "Work" },
     { id: "about",      n: "03", label: "About Me" },
-    { id: "path",       n: "04", label: "My eCommerce Journey" },
-    { id: "journey",    n: "05", label: "Journey" },
-    { id: "outside",    n: "06", label: "Outside Work" },
+    { id: "journey",    n: "04", label: "My eCommerce Journey" },
+    { id: "outside",    n: "05", label: "Outside Work" },
   ];
   const TAB_IDS = TABS.map((t) => t.id);
 
@@ -445,9 +444,11 @@
   const ARROW =
     '<svg viewBox="0 0 40 24" aria-hidden="true"><line x1="2" y1="12" x2="34" y2="12"/><path d="M26 4 L36 12 L26 20"/></svg>';
 
-  function panelPath() {
+  /* My eCommerce Journey: the drawn three-stage path, then the
+     plain role list. Replaces the old paragraph-based Journey tab. */
+  function panelJourney() {
     const p = el("div", "panel");
-    p.id = "panel-path";
+    p.id = "panel-journey";
     if (typeof JOURNEY_MAP === "undefined") return p;
     const sec = el("section");
     const w = el("div", "wrap");
@@ -475,50 +476,6 @@
       flow.appendChild(card);
     });
     w.appendChild(flow);
-
-    sec.appendChild(w);
-    p.appendChild(sec);
-    return p;
-  }
-
-  function panelJourney() {
-    const p = el("div", "panel");
-    p.id = "panel-journey";
-    const sec = el("section");
-    const w = el("div", "wrap");
-
-    const h = el("div", "sec-head");
-    h.appendChild(el("h2", null, "My eCommerce journey"));
-    h.appendChild(el("span", "count mono", "13 years"));
-    w.appendChild(h);
-
-    if (JOURNEY.throughline) w.appendChild(el("p", "throughline", mark(JOURNEY.throughline)));
-
-    (JOURNEY.eras || []).forEach((e) => {
-      const row = el("div", "era");
-
-      const when = el("div", "era-when");
-      when.appendChild(el("span", "p", mark(e.period)));
-      when.appendChild(el("span", "o", mark(e.org)));
-      if (e.roles && e.roles.length) {
-        const r = el("div", "era-roles");
-        e.roles.forEach((x) => r.appendChild(el("span", null, mark(x))));
-        when.appendChild(r);
-      }
-      row.appendChild(when);
-
-      const what = el("div", "era-what");
-      what.appendChild(el("h3", null, mark(e.heading)));
-      (e.body || []).forEach((t) => what.appendChild(el("p", null, mark(t))));
-      if (e.takeaway) {
-        const tk = el("div", "takeaway");
-        tk.appendChild(el("span", "k mono", "What it taught me"));
-        tk.appendChild(el("p", null, mark(e.takeaway)));
-        what.appendChild(tk);
-      }
-      row.appendChild(what);
-      w.appendChild(row);
-    });
 
     /* full role list, for anyone who wants the plain record */
     const eh = el("div", "sec-head");
@@ -735,7 +692,6 @@
     app.appendChild(panelHighlights());
     app.appendChild(panelWork());
     app.appendChild(panelAbout());
-    app.appendChild(panelPath());
     app.appendChild(panelJourney());
     app.appendChild(panelOutside());
 

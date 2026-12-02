@@ -547,7 +547,9 @@ const OUTSIDE = {
 
 
 /* ------------------------------------------------------------
-   MY ECOMMERCE JOURNEY — DRAWN  (its own tab)
+   MY ECOMMERCE JOURNEY  (tab 4) — drawn stages
+   The tab shows these three stages, then the Full record list
+   (EXPERIENCE and EDUCATION, below).
    ------------------------------------------------------------
    Three stages, each with a simple line drawing. `art` picks the
    drawing: "store", "marketplace" or "feeds" (drawings live in
@@ -584,8 +586,13 @@ const JOURNEY_MAP = {
 
 
 /* ------------------------------------------------------------
-   MY ECOMMERCE JOURNEY  (tab 4)
+   JOURNEY ERAS — NOT CURRENTLY SHOWN
    ------------------------------------------------------------
+   The old Journey tab's paragraphs. That tab was merged into
+   My eCommerce Journey (drawing + full record), so nothing reads
+   this right now. Kept so the "What it taught me" lines can be
+   reused elsewhere; delete the whole block if you never will.
+
    The arc, told as a progression rather than a job list.
    The "what it taught me" lines are the opinionated part —
    make sure each one is something you'd actually say.
@@ -692,7 +699,7 @@ const VARIANTS = {
   // Worked example — copy this block, rename the key, edit.
   //
   // `tab` (optional) sets which tab the link opens on:
-  //   "highlights" | "work" | "about" | "journey"
+  //   "highlights" | "work" | "about" | "journey" | "outside"
   // Careful: the greeting only lives on the Highlights tab, so
   // setting tab to anything else means the recipient never sees it.
   // Leave `tab` off unless you deliberately want to skip the intro.
