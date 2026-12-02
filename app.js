@@ -43,7 +43,6 @@
     { id: "work",       n: "02", label: "Work" },
     { id: "about",      n: "03", label: "About Me" },
     { id: "journey",    n: "04", label: "My eCommerce Journey" },
-    { id: "outside",    n: "05", label: "Outside Work" },
   ];
   const TAB_IDS = TABS.map((t) => t.id);
 
@@ -551,18 +550,6 @@
       '<rect class="f-pink" x="86" y="38" width="11" height="7" rx="1.5"/>' +
       '</svg>',
 
-    writing:
-      '<svg viewBox="0 0 120 100" aria-hidden="true">' +
-      '<rect class="ln f-ice" x="20" y="12" width="60" height="78" rx="4"/>' +
-      [24, 38, 52, 66, 80].map(function (y) { return '<circle class="ln" cx="20" cy="' + y + '" r="3"/>'; }).join("") +
-      [30, 42, 54, 66].map(function (y, i) { return '<line class="ln" x1="32" y1="' + y + '" x2="' + (i === 3 ? 56 : 70) + '" y2="' + y + '"/>'; }).join("") +
-      '<g transform="rotate(32 94 50)">' +
-        '<rect class="ln f-pink" x="88" y="12" width="12" height="60" rx="3"/>' +
-        '<rect class="ln f-cyan" x="88" y="12" width="12" height="13" rx="3"/>' +
-        '<path class="ln f-ice" d="M88 72 L94 86 L100 72 Z"/>' +
-      '</g>' +
-      '</svg>',
-
     family:
       '<svg viewBox="0 0 120 100" aria-hidden="true">' +
       '<line class="ground" x1="10" y1="90" x2="110" y2="90"/>' +
@@ -591,96 +578,6 @@
       '<path class="ln f-ice" d="M80 32 L76 39 L85 34"/>' +
       '</svg>',
   };
-
-  function panelOutside() {
-    const p = el("div", "panel");
-    p.id = "panel-outside";
-    if (typeof OUTSIDE === "undefined") return p;
-
-    const sec = el("section");
-    const w = el("div", "wrap");
-
-    const h = el("div", "sec-head");
-    h.appendChild(el("h2", null, mark(OUTSIDE.heading || "Outside work")));
-    w.appendChild(h);
-
-    if (OUTSIDE.intro && !drop(OUTSIDE.intro)) w.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
-
-    if (OUTSIDE.interests && OUTSIDE.interests.length) {
-      const grid = el("ul", "interests");
-      OUTSIDE.interests.forEach((it) => {
-        const li = el("li", "interest");
-        li.appendChild(el("div", "path-art interest-art", HOBBY_ART[it.icon] || ""));
-        li.appendChild(el("h3", null, mark(it.label)));
-        if (it.note && !drop(it.note)) li.appendChild(el("p", null, mark(it.note)));
-        grid.appendChild(li);
-      });
-      w.appendChild(grid);
-    }
-
-    const photos = (OUTSIDE.photos || []).filter((x) => {
-      if (!x || !x.src) return false;
-      if (drop(x.src)) { hiddenCount++; return false; }
-      return true;
-    });
-    if (photos.length) {
-      const grid = el("div", "gallery");
-      photos.forEach((ph) => {
-        const fig = el("figure", "shot " + (ph.size || "normal"));
-
-        /* Placeholder slot (draft only — dropped above when live). */
-        if (isBlank(ph.src)) {
-          todoCount++;
-          fig.classList.add("missing");
-          const slot = el("div", "shot-missing");
-          slot.appendChild(el("span", "mono todo", "photo to add"));
-          fig.appendChild(slot);
-          if (ph.caption && !drop(ph.caption)) fig.appendChild(el("figcaption", null, mark(ph.caption)));
-          grid.appendChild(fig);
-          return;
-        }
-
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.alt = (ph.alt || "").replace(/\[\[TODO:[\s\S]*?\]\]/g, "");
-        img.src = ph.src;
-
-        /* If the file isn't there yet, show a labelled slot
-           rather than a broken-image icon. */
-        img.addEventListener("error", () => {
-          fig.classList.add("missing");
-          const ph2 = el("div", "shot-missing");
-          ph2.appendChild(el("span", "mono", "image not found"));
-          ph2.appendChild(el("code", null, ph.src));
-          img.replaceWith(ph2);
-        });
-
-        fig.appendChild(img);
-        if (ph.caption && !drop(ph.caption)) fig.appendChild(el("figcaption", null, mark(ph.caption)));
-        grid.appendChild(fig);
-      });
-      w.appendChild(grid);
-    }
-
-    const notes = (OUTSIDE.notes || []).filter((n) => n && !(drop(n.k) && drop(n.v)));
-    if (notes.length) {
-      const list = el("div", "notes");
-      notes.forEach((n) => {
-        const row = el("div", "noterow");
-        row.appendChild(el("span", "k mono", mark(n.k)));
-        row.appendChild(el("span", "v", mark(n.v)));
-        list.appendChild(row);
-      });
-      w.appendChild(list);
-    }
-
-    if (OUTSIDE.closer && !drop(OUTSIDE.closer)) w.appendChild(el("p", "closer", mark(OUTSIDE.closer)));
-
-    sec.appendChild(w);
-    p.appendChild(sec);
-    return p;
-  }
 
   /* ---------- LA sunset backdrop ----------
      Drawn here so it stays sharp and follows light/dark mode.
@@ -756,7 +653,7 @@
     barIn.appendChild(el("span", "who", PROFILE.name + ' <span class="dot">·</span>'));
     const right = el("div", "right");
     const mailLink = el("a", "mono");
-    mailLink.href = "mailto:" + PROFILE.email;
+    mailLink.href = "#contact";
     mailLink.textContent = "Contact";
     right.appendChild(mailLink);
     const tbtn = el("button", "theme-btn", "theme");
@@ -789,14 +686,50 @@
     app.appendChild(panelWork());
     app.appendChild(panelAbout());
     app.appendChild(panelJourney());
-    app.appendChild(panelOutside());
 
-    /* footer */
+    /* contact section — bottom of every tab */
+    const ICON = {
+      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>',
+      work:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg>',
+      photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
+    };
     const f = el("footer");
+    f.id = "contact";
     const fw = el("div", "wrap");
-    fw.appendChild(el("p", null,
-      '<a href="mailto:' + PROFILE.email + '">' + PROFILE.email + "</a> &nbsp;·&nbsp; " +
-      '<a href="' + PROFILE.linkedin + '" target="_blank" rel="noopener">' + PROFILE.linkedinLabel + "</a>"));
+    const fh = el("div", "sec-head");
+    fh.appendChild(el("h2", null, "Contact"));
+    fw.appendChild(fh);
+
+    if (typeof OUTSIDE !== "undefined") {
+      if (OUTSIDE.intro && !drop(OUTSIDE.intro)) fw.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
+      if (OUTSIDE.interests && OUTSIDE.interests.length) {
+        const grid = el("ul", "interests");
+        OUTSIDE.interests.forEach((it) => {
+          const li = el("li", "interest");
+          li.appendChild(el("div", "path-art interest-art", HOBBY_ART[it.icon] || ""));
+          li.appendChild(el("h3", null, mark(it.label)));
+          if (it.note && !drop(it.note)) li.appendChild(el("p", null, mark(it.note)));
+          grid.appendChild(li);
+        });
+        fw.appendChild(grid);
+      }
+    }
+
+    const socials = el("div", "contact-links");
+    [
+      { href: "mailto:" + PROFILE.email, icon: ICON.email, label: "Email", text: PROFILE.email },
+      { href: PROFILE.linkedin, icon: ICON.work, label: "LinkedIn", ext: true },
+      { href: PROFILE.instagram, icon: ICON.photo, label: "Instagram", ext: true },
+    ].forEach((l) => {
+      if (!l.href) return;
+      const a = el("a", "contact-link", l.icon + "<span>" + (l.text || l.label) + "</span>");
+      a.href = l.href;
+      a.setAttribute("aria-label", l.label + (l.text ? ": " + l.text : ""));
+      if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
+      socials.appendChild(a);
+    });
+    fw.appendChild(socials);
+
     fw.appendChild(el("p", "foot-note", FOOTNOTE));
     f.appendChild(fw);
     app.appendChild(f);

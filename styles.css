@@ -668,8 +668,8 @@ a:hover{ text-decoration-color:var(--pink); }
 
 /* ---------- Outside Work: interest cards ---------- */
 .interests{
-  list-style:none; margin:0 0 32px; padding:0;
-  display:grid; grid-template-columns:repeat(5,1fr); gap:10px;
+  list-style:none; margin:0 0 24px; padding:0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
 }
 .interest{
   background:var(--surface); color:var(--ink);
@@ -686,5 +686,17 @@ a:hover{ text-decoration-color:var(--pink); }
 .path-art .cn-star{ fill:#FFDE00; }
 .interest h3{ font-size:1rem; font-weight:760; letter-spacing:-0.02em; margin:0 4px; line-height:1.25; }
 .interest p{ margin:6px 4px 0; font-size:0.88rem; color:var(--ink-2); }
-@media (max-width:900px){ .interests{ grid-template-columns:repeat(3,1fr); } }
 @media (max-width:560px){ .interests{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---------- contact section ---------- */
+footer .throughline{ margin-bottom:18px; }
+.contact-links{ display:flex; flex-wrap:wrap; gap:9px; margin:0 0 22px; }
+.contact-link{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+  background:var(--ice); color:#000; border-radius:var(--r-pill);
+  padding:11px 19px 11px 15px; font-size:0.9rem; font-weight:680;
+}
+.contact-link:first-child{ background:var(--aqua); }
+.contact-link:hover{ background:var(--pink); text-decoration:none; }
+.contact-link svg{ width:20px; height:20px; fill:none; stroke:#000; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#contact{ scroll-margin-top:110px; }
