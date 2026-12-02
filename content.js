@@ -426,6 +426,47 @@ const CASE_STUDIES = [
         ]},
     ],
   },
+
+  /* ---------- 07 ---------- */
+  /* Everything here is from Olive's description (2026-12-01).
+     Placeholders mark what isn't known yet; they're hidden on the
+     live site and highlighted when you open the files locally. */
+  {
+    id: "ie-autoclosure",
+    kicker: "Ops efficiency",
+    title: "I/E Autoclosure: Import & Export Alert Tickets",
+    summary: "Import and export alerts reached the global ops team as duplicate Zoho tickets through an email path. Creating them through the API instead deduplicates tickets and auto-closes the ones whose errors resolve on their own, so ops and support can focus on the real errors.",
+    tags: ["platform", "api", "scale"],
+    meta: [
+      { k: "Role",     v: "[[TODO: your role — what you owned]]" },
+      { k: "Users",    v: "Global ops and support teams; clients subscribed to alerts" },
+      { k: "Scale",    v: "3,000+ accounts" },
+      { k: "Status",   v: "Going GA" },
+      { k: "Timeline", v: "[[TODO: start date]]" },
+    ],
+    body: [
+      { t: "h", text: "The problem" },
+      { t: "p", text: "Imports and exports raise alerts when something goes wrong. Those alerts became tickets in Zoho through an email path, and that path created duplicate tickets. The result was too much noise for the global ops team to focus on the issues that actually needed resolving." },
+
+      { t: "p", text: "[[TODO: what you owned on this — e.g. scoping, requirements, rollout. Use your own verbs; don't write 'led' unless you did.]]" },
+
+      { t: "h", text: "The change" },
+      { t: "ul", items: [
+        "<strong>Create tickets through the API</strong> instead of the email path.",
+        "<strong>Deduplicate</strong> tickets.",
+        "<strong>Auto-close</strong> a ticket when its error resolves on its own.",
+      ]},
+
+      { t: "h", text: "Who it helps" },
+      { t: "ul", items: [
+        "<strong>Ops and support</strong> are left with the real errors to work on, not the noise.",
+        "<strong>Clients who subscribe to the alerts</strong> get better communication.",
+        "[[TODO: anything measured so far — e.g. ticket volume or duplicates before vs after, from a pilot or beta]]",
+      ]},
+
+      { t: "status", text: "In the process of going GA. The rollout covers 3,000+ accounts." },
+    ],
+  },
 ];
 
 

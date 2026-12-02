@@ -295,6 +295,8 @@
       if (c.meta && c.meta.length) {
         const m = el("div", "meta");
         c.meta.forEach((x) => {
+          /* a tile whose value is only a placeholder is left out live */
+          if (drop(x.v)) { hiddenCount++; return; }
           const d = el("div");
           d.appendChild(el("span", "k mono", mark(x.k)));
           d.appendChild(el("span", "v", mark(x.v)));
