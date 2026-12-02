@@ -36,6 +36,12 @@
    ============================================================ */
 
 :root{
+  /* LA sunset backdrop — decoration only, nothing reads on it
+     except page-ink headings, checked at 13:1+ */
+  --la-s0: #FFFFFF;  --la-s1: #EAF7F8;  --la-s2: #FBE1EC;  --la-s3: #F8C8C4;
+  --la-sun0: #F39BC1; --la-sun1: #F3A07E;
+  --la-palm: #2E3260; --la-far: #7C6A9A;
+
   --grape:     #53599A;   /* WHITE text on this — the only one */
   --steel:     #6D9DC5;   /* black text */
   --aqua:      #80DED9;   /* black text */
@@ -70,11 +76,15 @@
   :root:not([data-theme="light"]){
     --bg:#0D1B26; --surface:#1A263B;
     --ink:#EAF4F6; --ink-2:#C7DBE2; --muted:#8FA6B2;
+    --la-s0:#0D1B26; --la-s1:#18243D; --la-s2:#33325E; --la-s3:#6E4A74;
+    --la-sun0:#DE6FA1; --la-sun1:#D9805F; --la-palm:#060C13; --la-far:#2A2440;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0D1B26; --surface:#1A263B;
   --ink:#EAF4F6; --ink-2:#C7DBE2; --muted:#8FA6B2;
+  --la-s0:#0D1B26; --la-s1:#18243D; --la-s2:#33325E; --la-s3:#6E4A74;
+  --la-sun0:#DE6FA1; --la-sun1:#D9805F; --la-palm:#060C13; --la-far:#2A2440;
 }
 
 /* ============================================================
@@ -626,3 +636,30 @@ footer .wrap > p:first-child{
 /* ---------- highlight pink: small touches ---------- */
 ::selection{ background:var(--pink); color:#000; }
 a:hover{ text-decoration-color:var(--pink); }
+
+/* ---------- LA sunset backdrop ---------- */
+.la-scene{
+  position:absolute; top:0; left:0; right:0; height:clamp(500px, 34vw, 680px);
+  z-index:-1; pointer-events:none; overflow:hidden;
+}
+.la-scene svg{ display:block; width:100%; height:100%; }
+.la-s0{ stop-color:var(--la-s0); } .la-s1{ stop-color:var(--la-s1); }
+.la-s2{ stop-color:var(--la-s2); } .la-s3{ stop-color:var(--la-s3); }
+.la-sun0{ stop-color:var(--la-sun0); } .la-sun1{ stop-color:var(--la-sun1); }
+.la-f0{ stop-color:var(--bg); stop-opacity:0; } .la-f1{ stop-color:var(--bg); stop-opacity:1; }
+.la-gap{ fill:var(--la-s3); }
+.la-palm{ fill:var(--la-palm); }
+.la-far{ fill:var(--la-far); }
+/* let the sky show behind the top bar while at the top */
+.topbar{ background:transparent; backdrop-filter:none; }
+.topbar.scrolled{
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(12px);
+}
+/* Phones: the scene becomes a banner above the content rather
+   than sitting behind text. */
+@media (max-width:620px){
+  .la-scene{ height:270px; }
+  .panel > section:first-child{ padding-top:150px; }
+}
+@media print{ .la-scene{ display:none; } }
