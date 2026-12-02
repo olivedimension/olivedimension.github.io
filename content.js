@@ -492,8 +492,9 @@ const SKILLS = [
 
 const ABOUT = {
   intro: [
-    "I'm a Technical Project Manager at a SaaS commerce platform, and since May 2026 I've been the acting product owner for the Integration team, which had gone six months without one. I lead three engineers day to day, own quarterly planning and triage, and I'm accountable for what we ship.",
+    "I'm a Product Operations Manager at a SaaS commerce platform, based in Los Angeles. I lead three engineers day to day, own quarterly planning and triage, manage cross-domain projects, and I'm accountable for what we ship.",
     "Thirteen years in eCommerce — the last four-plus building marketplace integrations — means I know what a broken product feed costs a merchant, because I spent years resolving them by hand before I was the one designing the system. That's the background I bring to product work: I know what \"correct\" looks like in this domain, which is what lets me tell when a spec, a data contract, or an AI-generated output is quietly wrong.",
+    "Years of client-facing technical implementation taught me how to scope technical work, resolve conflicts, and make the trade-offs that matter: a short-term fix or a long-term solution, a custom build or one that scales.",
   ],
 
   /* Each of these is drawn from a real decision you made and
