@@ -15,7 +15,7 @@ index.html     page shell
 content.js     all content, as structured data
 styles.css     design tokens and layout
 app.js         renders the page from content.js
-images/        photography
+images/        photography (create this folder when adding photos)
 ```
 
 ### Content as data

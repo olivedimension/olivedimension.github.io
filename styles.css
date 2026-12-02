@@ -271,6 +271,7 @@ footer .wrap > p:first-child{
   box-shadow: var(--lime-offset) var(--lime-offset) 0 var(--lime);
 }
 .avatar img{ display:block; width:100%; height:100%; object-fit:cover; }
+.avatar-missing{ display:flex; align-items:center; justify-content:center; border:2px dashed var(--purple-soft); background:var(--purple-pale); box-shadow:none; }
 @media (max-width:620px){
   .hero-top{ flex-direction:column-reverse; align-items:flex-start; gap:18px; }
   .avatar{ width:128px; height:128px; }
