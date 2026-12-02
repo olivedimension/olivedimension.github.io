@@ -44,6 +44,7 @@ const PROFILE = {
   email: "liujiaxu.olive@gmail.com",
   linkedin: "https://www.linkedin.com/in/olive-liu-50385a39/",
   linkedinLabel: "linkedin.com/in/olive-liu",
+  instagram: "https://www.instagram.com/olivedimension/",
   /* Résumé button. Empty string = no button shown.
      When you're ready: put the PDF in this folder and set this to
      its filename, e.g. "Olive_Liu_Resume.pdf". Remember the repo
@@ -513,77 +514,28 @@ const ABOUT = {
     text: "[[TODO: ABOUT — write two or three sentences on what you actually want next: the kind of product surface, the kind of team, the kind of problem. Be specific enough that a hiring manager can tell whether their role is it. This is the section recruiters read most closely and it's the one I can't write for you.]]",
   },
 
-  /* The "outside the work" content moved to its own tab —
-     see OUTSIDE below. */
 };
 
 
 /* ------------------------------------------------------------
-   OUTSIDE WORK  (tab 5)
+   CONTACT SECTION — about you outside work
    ------------------------------------------------------------
-   Your photos, your captions. Only what you put here is visible.
-
-   TO ADD A PHOTO
-   1. Make a folder called  images  next to index.html.
-   2. Drop the picture in it.
-   3. Point `src` at it, e.g. "images/hiking.jpg".
-
-   Before you add them, resize. A photo straight off a phone is
-   3–6 MB and will make the page crawl. Aim for roughly 1200px
-   on the long edge and under 400 KB each. On a Mac: open in
-   Preview → Tools → Adjust Size. Any online image compressor
-   works too.
-
-   `size` controls the tile shape in the grid:
-     "normal" (square-ish) · "wide" (two columns) · "tall"
-
-   `alt` is for screen readers and shows if the image fails to
-   load. Describe what's in the shot, plainly.
-
-   Delete any slots you don't use. Four good photos beat eight
-   filler ones.
+   Shown at the bottom of every tab, above your contact links.
+   `intro` is the paragraph; `interests` are the illustrated cards.
+   `icon` picks the drawing: "flag", "camera", "family", "manga"
+   (drawings live in app.js). `note` is optional — one line in
+   your own words; it stays hidden on the live site until written.
 ------------------------------------------------------------ */
 
 const OUTSIDE = {
-  heading: "Outside work",
+  intro: "I was born in China and now live in Los Angeles, where I'm raising two kids. Outside of work you'll usually find me behind a camera — and, given half a chance, talking about anime.",
 
-  intro: "[[TODO: INTRO — two or three sentences in your own voice about who you are away from the job. Not a list of hobbies — the thing someone would actually remember about you. Write it the way you'd say it out loud.]]",
-
-  /* Empty slots until real photos go in. Replace each src with a
-     filename, e.g. "images/hiking.jpg". On the live site, a slot
-     whose src is still a placeholder is left out entirely. */
-
-  photos: [
-    { src: "[[TODO: photo]]", size: "normal",
-      alt: "[[TODO: describe the shot]]",
-      caption: "[[TODO: caption — one or two sentences, yours]]" },
-
-    { src: "[[TODO: photo]]", size: "normal",
-      alt: "[[TODO: describe the shot]]",
-      caption: "[[TODO: caption]]" },
-
-    { src: "[[TODO: photo]]", size: "wide",
-      alt: "[[TODO: describe the shot]]",
-      caption: "[[TODO: caption]]" },
-
-    { src: "[[TODO: photo]]", size: "tall",
-      alt: "[[TODO: describe the shot]]",
-      caption: "[[TODO: caption]]" },
-
-    { src: "[[TODO: photo]]", size: "normal",
-      alt: "[[TODO: describe the shot]]",
-      caption: "[[TODO: caption]]" },
+  interests: [
+    { icon: "flag",    label: "Born in China",  note: "[[TODO: optional — one line, your words]]" },
+    { icon: "camera",  label: "Photography",    note: "[[TODO: optional — one line, your words]]" },
+    { icon: "family",  label: "Mother of two",  note: "[[TODO: optional — one line, your words]]" },
+    { icon: "manga",   label: "Anime nerd",     note: "[[TODO: optional — one line, your words]]" },
   ],
-
-  /* Optional short list — things you're into, in your words.
-     Delete the whole `notes` block if you'd rather not have it. */
-  notes: [
-    { k: "[[TODO: label]]", v: "[[TODO: e.g. a place, a hobby, a thing you make, something you're learning]]" },
-    { k: "[[TODO: label]]", v: "[[TODO: value]]" },
-    { k: "[[TODO: label]]", v: "[[TODO: value]]" },
-  ],
-
-  closer: "[[TODO: OPTIONAL — one closing line, or delete this field entirely.]]",
 };
 
 
@@ -741,7 +693,7 @@ const VARIANTS = {
   // Worked example — copy this block, rename the key, edit.
   //
   // `tab` (optional) sets which tab the link opens on:
-  //   "highlights" | "work" | "about" | "journey" | "outside"
+  //   "highlights" | "work" | "about" | "journey"
   // Careful: the greeting only lives on the Highlights tab, so
   // setting tab to anything else means the recipient never sees it.
   // Leave `tab` off unless you deliberately want to skip the intro.

@@ -665,3 +665,38 @@ a:hover{ text-decoration-color:var(--pink); }
   .panel > section:first-child{ padding-top:150px; }
 }
 @media print{ .la-scene{ display:none; } }
+
+/* ---------- Outside Work: interest cards ---------- */
+.interests{
+  list-style:none; margin:0 0 24px; padding:0;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+}
+.interest{
+  background:var(--surface); color:var(--ink);
+  border-radius:var(--r-lg); padding:14px 14px 18px;
+  transition:box-shadow .14s ease, transform .14s ease;
+}
+.interest:hover{
+  box-shadow: var(--offset) var(--offset) 0 var(--pink);
+  transform:translate(-2px,-2px);
+}
+.interest-art{ margin-bottom:14px; padding:10px; }
+/* flag colours are the flag's own, not the site palette */
+.path-art .cn-red{ fill:#DE2910; }
+.path-art .cn-star{ fill:#FFDE00; }
+.interest h3{ font-size:1rem; font-weight:760; letter-spacing:-0.02em; margin:0 4px; line-height:1.25; }
+.interest p{ margin:6px 4px 0; font-size:0.88rem; color:var(--ink-2); }
+@media (max-width:560px){ .interests{ grid-template-columns:repeat(2,1fr); } }
+
+/* ---------- contact section ---------- */
+footer .throughline{ margin-bottom:18px; }
+.contact-links{ display:flex; flex-wrap:wrap; gap:9px; margin:0 0 22px; }
+.contact-link{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+  background:var(--ice); color:#000; border-radius:var(--r-pill);
+  padding:11px 19px 11px 15px; font-size:0.9rem; font-weight:680;
+}
+.contact-link:first-child{ background:var(--aqua); }
+.contact-link:hover{ background:var(--pink); text-decoration:none; }
+.contact-link svg{ width:20px; height:20px; fill:none; stroke:#000; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#contact{ scroll-margin-top:110px; }

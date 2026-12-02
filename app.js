@@ -43,7 +43,6 @@
     { id: "work",       n: "02", label: "Work" },
     { id: "about",      n: "03", label: "About Me" },
     { id: "journey",    n: "04", label: "My eCommerce Journey" },
-    { id: "outside",    n: "05", label: "Outside Work" },
   ];
   const TAB_IDS = TABS.map((t) => t.id);
 
@@ -510,83 +509,75 @@
     return p;
   }
 
-  function panelOutside() {
-    const p = el("div", "panel");
-    p.id = "panel-outside";
-    if (typeof OUTSIDE === "undefined") return p;
-
-    const sec = el("section");
-    const w = el("div", "wrap");
-
-    const h = el("div", "sec-head");
-    h.appendChild(el("h2", null, mark(OUTSIDE.heading || "Outside work")));
-    w.appendChild(h);
-
-    if (OUTSIDE.intro && !drop(OUTSIDE.intro)) w.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
-
-    const photos = (OUTSIDE.photos || []).filter((x) => {
-      if (!x || !x.src) return false;
-      if (drop(x.src)) { hiddenCount++; return false; }
-      return true;
-    });
-    if (photos.length) {
-      const grid = el("div", "gallery");
-      photos.forEach((ph) => {
-        const fig = el("figure", "shot " + (ph.size || "normal"));
-
-        /* Placeholder slot (draft only — dropped above when live). */
-        if (isBlank(ph.src)) {
-          todoCount++;
-          fig.classList.add("missing");
-          const slot = el("div", "shot-missing");
-          slot.appendChild(el("span", "mono todo", "photo to add"));
-          fig.appendChild(slot);
-          if (ph.caption && !drop(ph.caption)) fig.appendChild(el("figcaption", null, mark(ph.caption)));
-          grid.appendChild(fig);
-          return;
+  /* ---------- Outside Work interest drawings ----------
+     Same line style as the journey drawings: 120×100, strokes in
+     currentColor, fills from the palette. Original, generic art. */
+  const HOBBY_ART = {
+    /* National flag of China: red field, one large star and four
+       small stars on a 30×20 grid; each small star points at the
+       large star's centre. */
+    flag: (function () {
+      var X = 30, Y = 16, U = 2.6; /* flag origin and grid unit */
+      function star(cx, cy, r, toward) {
+        var a0 = toward == null ? -Math.PI / 2
+          : Math.atan2(toward[1] - cy, toward[0] - cx);
+        var pts = [];
+        for (var i = 0; i < 10; i++) {
+          var rr = i % 2 ? r * 0.382 : r, ang = a0 + i * Math.PI / 5;
+          pts.push((X + (cx + rr * Math.cos(ang)) * U).toFixed(2) + "," + (Y + (cy + rr * Math.sin(ang)) * U).toFixed(2));
         }
+        return '<polygon class="cn-star" points="' + pts.join(" ") + '"/>';
+      }
+      var big = [5, 5];
+      return '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+        '<line class="ln" x1="' + (X - 2) + '" y1="10" x2="' + (X - 2) + '" y2="94"/>' +
+        '<circle class="ln f-ice" cx="' + (X - 2) + '" cy="9" r="3"/>' +
+        '<rect class="cn-red" x="' + X + '" y="' + Y + '" width="' + (30 * U) + '" height="' + (20 * U) + '"/>' +
+        star(5, 5, 3, null) +
+        star(10, 2, 1, big) + star(12, 4, 1, big) + star(12, 7, 1, big) + star(10, 9, 1, big) +
+        '<rect class="ln nofill" x="' + X + '" y="' + Y + '" width="' + (30 * U) + '" height="' + (20 * U) + '"/>' +
+        '</svg>';
+    })(),
 
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.alt = (ph.alt || "").replace(/\[\[TODO:[\s\S]*?\]\]/g, "");
-        img.src = ph.src;
+    camera:
+      '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+      '<rect class="ln" x="26" y="24" width="12" height="8" rx="2"/>' +
+      '<rect class="ln" x="44" y="18" width="30" height="14" rx="3"/>' +
+      '<rect class="ln f-ice" x="16" y="30" width="88" height="56" rx="9"/>' +
+      '<circle class="ln f-aqua" cx="60" cy="58" r="20"/>' +
+      '<circle class="ln f-steel" cx="60" cy="58" r="10"/>' +
+      '<circle class="dot" cx="56" cy="54" r="2.4"/>' +
+      '<rect class="f-pink" x="86" y="38" width="11" height="7" rx="1.5"/>' +
+      '</svg>',
 
-        /* If the file isn't there yet, show a labelled slot
-           rather than a broken-image icon. */
-        img.addEventListener("error", () => {
-          fig.classList.add("missing");
-          const ph2 = el("div", "shot-missing");
-          ph2.appendChild(el("span", "mono", "image not found"));
-          ph2.appendChild(el("code", null, ph.src));
-          img.replaceWith(ph2);
-        });
+    family:
+      '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+      '<line class="ground" x1="10" y1="90" x2="110" y2="90"/>' +
+      '<path class="f-pink" d="M60 18 c-4 -6 -12 -3 -10 4 c1 4 10 10 10 10 c0 0 9 -6 10 -10 c2 -7 -6 -10 -10 -4 z"/>' +
+      '<circle class="ln f-ice" cx="36" cy="30" r="11"/>' +
+      '<rect class="ln f-aqua" x="23" y="44" width="26" height="46" rx="11"/>' +
+      '<line class="ln" x1="49" y1="62" x2="62" y2="66"/>' +
+      '<circle class="ln f-ice" cx="72" cy="52" r="8"/>' +
+      '<rect class="ln f-pink" x="62" y="63" width="20" height="27" rx="8"/>' +
+      '<line class="ln" x1="82" y1="72" x2="91" y2="74"/>' +
+      '<circle class="ln f-ice" cx="99" cy="60" r="6.5"/>' +
+      '<rect class="ln f-steel" x="91" y="69" width="16" height="21" rx="7"/>' +
+      '</svg>',
 
-        fig.appendChild(img);
-        if (ph.caption && !drop(ph.caption)) fig.appendChild(el("figcaption", null, mark(ph.caption)));
-        grid.appendChild(fig);
-      });
-      w.appendChild(grid);
-    }
-
-    const notes = (OUTSIDE.notes || []).filter((n) => n && !(drop(n.k) && drop(n.v)));
-    if (notes.length) {
-      const list = el("div", "notes");
-      notes.forEach((n) => {
-        const row = el("div", "noterow");
-        row.appendChild(el("span", "k mono", mark(n.k)));
-        row.appendChild(el("span", "v", mark(n.v)));
-        list.appendChild(row);
-      });
-      w.appendChild(list);
-    }
-
-    if (OUTSIDE.closer && !drop(OUTSIDE.closer)) w.appendChild(el("p", "closer", mark(OUTSIDE.closer)));
-
-    sec.appendChild(w);
-    p.appendChild(sec);
-    return p;
-  }
+    manga:
+      '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+      '<rect class="ln" x="12" y="10" width="96" height="80" rx="5"/>' +
+      [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(function (a) {
+        var r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+        return '<line class="accent" x1="' + (56 + 17 * c).toFixed(1) + '" y1="' + (54 + 17 * s).toFixed(1) +
+               '" x2="' + (56 + 33 * c).toFixed(1) + '" y2="' + (54 + 33 * s).toFixed(1) + '"/>';
+      }).join("") +
+      '<path class="ln f-pink" d="M56 38 Q59 51 72 54 Q59 57 56 70 Q53 57 40 54 Q53 51 56 38 Z"/>' +
+      '<path class="ln f-cyan" d="M92 64 Q93 70 99 71 Q93 72 92 78 Q91 72 85 71 Q91 70 92 64 Z"/>' +
+      '<ellipse class="ln f-ice" cx="88" cy="26" rx="14" ry="9"/>' +
+      '<path class="ln f-ice" d="M80 32 L76 39 L85 34"/>' +
+      '</svg>',
+  };
 
   /* ---------- LA sunset backdrop ----------
      Drawn here so it stays sharp and follows light/dark mode.
@@ -662,7 +653,7 @@
     barIn.appendChild(el("span", "who", PROFILE.name + ' <span class="dot">·</span>'));
     const right = el("div", "right");
     const mailLink = el("a", "mono");
-    mailLink.href = "mailto:" + PROFILE.email;
+    mailLink.href = "#contact";
     mailLink.textContent = "Contact";
     right.appendChild(mailLink);
     const tbtn = el("button", "theme-btn", "theme");
@@ -695,14 +686,50 @@
     app.appendChild(panelWork());
     app.appendChild(panelAbout());
     app.appendChild(panelJourney());
-    app.appendChild(panelOutside());
 
-    /* footer */
+    /* contact section — bottom of every tab */
+    const ICON = {
+      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>',
+      work:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg>',
+      photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
+    };
     const f = el("footer");
+    f.id = "contact";
     const fw = el("div", "wrap");
-    fw.appendChild(el("p", null,
-      '<a href="mailto:' + PROFILE.email + '">' + PROFILE.email + "</a> &nbsp;·&nbsp; " +
-      '<a href="' + PROFILE.linkedin + '" target="_blank" rel="noopener">' + PROFILE.linkedinLabel + "</a>"));
+    const fh = el("div", "sec-head");
+    fh.appendChild(el("h2", null, "Contact"));
+    fw.appendChild(fh);
+
+    if (typeof OUTSIDE !== "undefined") {
+      if (OUTSIDE.intro && !drop(OUTSIDE.intro)) fw.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
+      if (OUTSIDE.interests && OUTSIDE.interests.length) {
+        const grid = el("ul", "interests");
+        OUTSIDE.interests.forEach((it) => {
+          const li = el("li", "interest");
+          li.appendChild(el("div", "path-art interest-art", HOBBY_ART[it.icon] || ""));
+          li.appendChild(el("h3", null, mark(it.label)));
+          if (it.note && !drop(it.note)) li.appendChild(el("p", null, mark(it.note)));
+          grid.appendChild(li);
+        });
+        fw.appendChild(grid);
+      }
+    }
+
+    const socials = el("div", "contact-links");
+    [
+      { href: "mailto:" + PROFILE.email, icon: ICON.email, label: "Email", text: PROFILE.email },
+      { href: PROFILE.linkedin, icon: ICON.work, label: "LinkedIn", ext: true },
+      { href: PROFILE.instagram, icon: ICON.photo, label: "Instagram", ext: true },
+    ].forEach((l) => {
+      if (!l.href) return;
+      const a = el("a", "contact-link", l.icon + "<span>" + (l.text || l.label) + "</span>");
+      a.href = l.href;
+      a.setAttribute("aria-label", l.label + (l.text ? ": " + l.text : ""));
+      if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
+      socials.appendChild(a);
+    });
+    fw.appendChild(socials);
+
     fw.appendChild(el("p", "foot-note", FOOTNOTE));
     f.appendChild(fw);
     app.appendChild(f);
