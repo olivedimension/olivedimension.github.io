@@ -162,6 +162,16 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
 
+  /* Contact lives at the end of About Me: open that tab, then scroll. */
+  function goToContact() {
+    showTab("about", false);
+    try { history.replaceState(null, "", "#contact"); } catch (e) {}
+    setTimeout(() => {
+      const c = document.getElementById("contact");
+      if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }
+
   function openCase(caseId) {
     showTab("work", true);
     const card = document.getElementById(caseId);
@@ -321,6 +331,51 @@
     return p;
   }
 
+  /* ---------- Contact section (end of About Me) ---------- */
+  function contactSection() {
+      const ICON = {
+        email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>',
+        work:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg>',
+        photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
+      };
+      const fw = el("div", "contact");
+      fw.id = "contact";
+      const fh = el("div", "sec-head");
+      fh.appendChild(el("h2", null, "Contact"));
+      fw.appendChild(fh);
+
+      if (typeof OUTSIDE !== "undefined") {
+        if (OUTSIDE.intro && !drop(OUTSIDE.intro)) fw.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
+        if (OUTSIDE.interests && OUTSIDE.interests.length) {
+          const grid = el("ul", "interests");
+          OUTSIDE.interests.forEach((it) => {
+            const li = el("li", "interest");
+            li.appendChild(el("div", "path-art interest-art", HOBBY_ART[it.icon] || ""));
+            li.appendChild(el("h3", null, mark(it.label)));
+            if (it.note && !drop(it.note)) li.appendChild(el("p", null, mark(it.note)));
+            grid.appendChild(li);
+          });
+          fw.appendChild(grid);
+        }
+      }
+
+      const socials = el("div", "contact-links");
+      [
+        { href: "mailto:" + PROFILE.email, icon: ICON.email, label: "Email", text: PROFILE.email },
+        { href: PROFILE.linkedin, icon: ICON.work, label: "LinkedIn", ext: true },
+        { href: PROFILE.instagram, icon: ICON.photo, label: "Instagram", ext: true },
+      ].forEach((l) => {
+        if (!l.href) return;
+        const a = el("a", "contact-link", l.icon + "<span>" + (l.text || l.label) + "</span>");
+        a.href = l.href;
+        a.setAttribute("aria-label", l.label + (l.text ? ": " + l.text : ""));
+        if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
+        socials.appendChild(a);
+      });
+      fw.appendChild(socials);
+    return fw;
+  }
+
   function panelAbout() {
     const p = el("div", "panel");
     p.id = "panel-about";
@@ -371,6 +426,8 @@
       sg.appendChild(row);
     });
     w.appendChild(sg);
+
+    w.appendChild(contactSection());
 
     sec.appendChild(w);
     p.appendChild(sec);
@@ -654,6 +711,7 @@
     const right = el("div", "right");
     const mailLink = el("a", "mono");
     mailLink.href = "#contact";
+    mailLink.addEventListener("click", (e) => { e.preventDefault(); goToContact(); });
     mailLink.textContent = "Contact";
     right.appendChild(mailLink);
     const tbtn = el("button", "theme-btn", "theme");
@@ -687,57 +745,19 @@
     app.appendChild(panelAbout());
     app.appendChild(panelJourney());
 
-    /* contact section — bottom of every tab */
-    const ICON = {
-      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></svg>',
-      work:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg>',
-      photo: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>',
-    };
+    /* footer — just the footnote, on every tab */
     const f = el("footer");
-    f.id = "contact";
     const fw = el("div", "wrap");
-    const fh = el("div", "sec-head");
-    fh.appendChild(el("h2", null, "Contact"));
-    fw.appendChild(fh);
-
-    if (typeof OUTSIDE !== "undefined") {
-      if (OUTSIDE.intro && !drop(OUTSIDE.intro)) fw.appendChild(el("p", "throughline", mark(OUTSIDE.intro)));
-      if (OUTSIDE.interests && OUTSIDE.interests.length) {
-        const grid = el("ul", "interests");
-        OUTSIDE.interests.forEach((it) => {
-          const li = el("li", "interest");
-          li.appendChild(el("div", "path-art interest-art", HOBBY_ART[it.icon] || ""));
-          li.appendChild(el("h3", null, mark(it.label)));
-          if (it.note && !drop(it.note)) li.appendChild(el("p", null, mark(it.note)));
-          grid.appendChild(li);
-        });
-        fw.appendChild(grid);
-      }
-    }
-
-    const socials = el("div", "contact-links");
-    [
-      { href: "mailto:" + PROFILE.email, icon: ICON.email, label: "Email", text: PROFILE.email },
-      { href: PROFILE.linkedin, icon: ICON.work, label: "LinkedIn", ext: true },
-      { href: PROFILE.instagram, icon: ICON.photo, label: "Instagram", ext: true },
-    ].forEach((l) => {
-      if (!l.href) return;
-      const a = el("a", "contact-link", l.icon + "<span>" + (l.text || l.label) + "</span>");
-      a.href = l.href;
-      a.setAttribute("aria-label", l.label + (l.text ? ": " + l.text : ""));
-      if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
-      socials.appendChild(a);
-    });
-    fw.appendChild(socials);
-
     fw.appendChild(el("p", "foot-note", FOOTNOTE));
     f.appendChild(fw);
     app.appendChild(f);
 
     showTab(activeTab, false);
+    if (hash === "contact") goToContact();
 
     window.addEventListener("hashchange", () => {
       const h = (location.hash || "").replace("#", "").toLowerCase();
+      if (h === "contact") { goToContact(); return; }
       if (TAB_IDS.indexOf(h) > -1 && h !== activeTab) showTab(h, false);
     });
 

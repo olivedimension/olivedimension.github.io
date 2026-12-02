@@ -103,8 +103,7 @@
 .lede,
 .throughline,
 .outcome,
-.hlcard,
-footer .wrap > p:first-child{
+.hlcard{
   box-shadow: var(--offset) var(--offset) 0 var(--cyan);
 }
 .hlcard{ transition: box-shadow .14s ease, transform .14s ease; }
@@ -174,8 +173,7 @@ footer .wrap > p:first-child{
   :root{ --offset:5px; }
 }
 @media print{
-  .lede, .throughline, .outcome, .hlcard,
-  footer .wrap > p:first-child{ box-shadow:none; }
+  .lede, .throughline, .outcome, .hlcard{ box-shadow:none; }
 }
 
 *{ box-sizing:border-box; }
@@ -195,14 +193,13 @@ a:hover{ text-decoration-thickness:3px; }
 /* ---------- blocks on DUSTY GRAPE → white ---------- */
 .lede, .throughline, .case-head, .era-when, .outcome,
 .stats div:nth-child(1), .stats div:nth-child(4),
-.hlcard:nth-child(1), .tab[aria-selected="true"],
-footer .wrap > p:first-child{
+.hlcard:nth-child(1), .tab[aria-selected="true"]{
   background:var(--grape);
   color:#fff;
 }
 .lede *, .throughline *, .case-head *, .era-when *, .outcome *,
 .stats div:nth-child(1) *, .stats div:nth-child(4) *,
-.hlcard:nth-child(1) *, footer .wrap > p:first-child *{ color:#fff; }
+.hlcard:nth-child(1) *{ color:#fff; }
 
 /* Small pills that sit ON a grape block carry their own light
    fill, so their text must go back to black. Must come after the
@@ -579,11 +576,7 @@ body.live .todo-badge{ background:var(--alarm-bg); }
 @media (max-width:620px){ .exprow{ flex-direction:column; gap:3px; } .exprow .d{ margin-left:0; } }
 
 /* ---------- footer ---------- */
-footer{ margin-top:56px; padding:0 0 48px; }
-footer .wrap > p:first-child{
-  border-radius:var(--r-lg); padding:28px 32px; font-weight:660;
-  font-size:1.03rem; margin:0 0 14px;
-}
+footer{ margin-top:48px; padding:0 0 40px; }
 .foot-note{ font-size:0.8rem; color:var(--muted); max-width:70ch; }
 
 @media print{
@@ -689,7 +682,8 @@ a:hover{ text-decoration-color:var(--pink); }
 @media (max-width:560px){ .interests{ grid-template-columns:repeat(2,1fr); } }
 
 /* ---------- contact section ---------- */
-footer .throughline{ margin-bottom:18px; }
+.contact{ padding-top:48px; }
+.contact .throughline{ margin-bottom:18px; }
 .contact-links{ display:flex; flex-wrap:wrap; gap:9px; margin:0 0 22px; }
 .contact-link{
   display:inline-flex; align-items:center; gap:9px; text-decoration:none;
