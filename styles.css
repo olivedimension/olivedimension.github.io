@@ -5,47 +5,45 @@
 /* ============================================================
    ▼▼ PALETTE — THE ONLY BLOCK YOU NEED TO TOUCH FOR COLOR ▼▼
 
-   Rebecca Purple  #5E239D   block fill → WHITE text  (9.5:1)
-   Tropical Mint   #00F0B5   block fill → BLACK text  (14.1:1)
+   Five brand colours, all at full strength. Only one of them
+   takes white text; the rest are mid-to-light tones that need
+   black. Every pairing below is measured (WCAG AA wants 4.5:1
+   for body text):
 
-   Both brand colours run at full strength. The rule is simply
-   which text colour sits on which block:
+     Dusty Grape  #53599A  + WHITE text ......  6.4:1  PASS
+     Steel Blue   #6D9DC5  + black text ......  7.3:1  PASS
+     Pearl Aqua   #80DED9  + black text ...... 13.4:1  PASS
+     Icy Aqua     #AEECEF  + black text ...... 16.0:1  PASS
+     aqua soft    #ACEAE6  + black text ...... 15.7:1  PASS
+     aqua pale    #D2F5F6  + black text ...... 18.1:1  PASS
 
-     white on Purple   #5E239D ....  9.5:1  PASS
-     black on Mint     #00F0B5 .... 14.1:1  PASS
-     black on Purple soft #CFBDE2   12.0:1  PASS
-     black on Purple pale #E8E0F1   16.4:1  PASS
-     black on Mint soft   #9EF9E3   17.1:1  PASS
-     black on Mint pale   #CCFCF0   18.8:1  PASS
+   ⚠ Never put black text on Dusty Grape (3.3:1) or white text
+   on any of the aquas (1.3–1.6:1). Both are unreadable. Adding
+   a new block? Copy one of the pairs above.
 
-   ⚠ Never put black text on full-strength Purple (2.2:1) or
-   white text on Mint (1.5:1). Both are unreadable. If you add
-   a new block, copy one of the pairs above.
-
-   ── Acid Lime #DFFF00 — DECORATION ONLY ──
-   Used as offset layers behind blocks, accent bars and markers.
-   NEVER as a fill with text on top of it, and never as a text
-   colour. Every use of --lime in this file is a shape with no
-   content in it. Keep it that way: it's a loud colour and it
-   only works as punctuation.
+   ── Pacific Cyan #068D9D — DECORATION ONLY ──
+   The offset layers behind blocks, the accent bars and markers.
+   White on it is only 4.0:1 and black only 5.3:1, so it carries
+   no text at all. Every use of --cyan in this file is a shape
+   with nothing in it. Keep it that way.
    ============================================================ */
 
 :root{
-  --purple:      #5E239D;   /* white text on this */
-  --purple-soft: #CFBDE2;   /* black text */
-  --purple-pale: #E8E0F1;   /* black text */
-  --mint:        #00F0B5;   /* black text */
-  --mint-soft:   #9EF9E3;   /* black text */
-  --mint-pale:   #CCFCF0;   /* black text */
+  --grape:     #53599A;   /* WHITE text on this — the only one */
+  --steel:     #6D9DC5;   /* black text */
+  --aqua:      #80DED9;   /* black text */
+  --aqua-soft: #ACEAE6;   /* black text */
+  --ice:       #AEECEF;   /* black text */
+  --aqua-pale: #D2F5F6;   /* black text */
 
-  --lime:        #DFFF00;   /* ⚠ decoration only — never under text */
-  --lime-offset: 8px;       /* how far the lime layer peeks out */
+  --cyan:   #068D9D;   /* ⚠ decoration only — never under text */
+  --offset: 8px;       /* how far the cyan layer peeks out */
 
   --bg:      #FFFFFF;
-  --surface: #F7F4FA;
+  --surface: #F4FAFB;
   --ink:     #000000;
   --ink-2:   #000000;
-  --muted:   #4A4451;
+  --muted:   #3F4A52;
 
   --flag-bg:  #FFE9B8;
   --alarm-bg: #FFC9CF;
@@ -53,8 +51,7 @@
   --font-sans: ui-sans-serif, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* Rounder than before — this is most of the "playful" dial.
-     Drop to 20/14/10 for the tighter look. */
+  /* Corner rounding. Drop to 20/14/10 for a tighter look. */
   --r-lg:28px; --r-md:20px; --r-sm:14px; --r-pill:999px;
   --maxw: 56rem;
 }
@@ -63,13 +60,13 @@
    their own text colours, so every pairing above still holds. */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#140A22; --surface:#1E0E33;
-    --ink:#F6F1FB; --ink-2:#E0D6EC; --muted:#A99ABC;
+    --bg:#0D1B26; --surface:#1A263B;
+    --ink:#EAF4F6; --ink-2:#C7DBE2; --muted:#8FA6B2;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#140A22; --surface:#1E0E33;
-  --ink:#F6F1FB; --ink-2:#E0D6EC; --muted:#A99ABC;
+  --bg:#0D1B26; --surface:#1A263B;
+  --ink:#EAF4F6; --ink-2:#C7DBE2; --muted:#8FA6B2;
 }
 
 /* ============================================================
@@ -77,12 +74,12 @@
    ============================================================ */
 
 /* ============================================================
-   ACID LIME DECORATION
+   PACIFIC CYAN DECORATION
    Every rule here draws a shape. None of them sit under text.
-   Delete this whole section to remove the lime entirely.
+   Delete this whole section to remove the cyan entirely.
    ============================================================ */
 
-/* 1. Offset layer — a lime block peeking out from behind the
+/* 1. Offset layer — a cyan block peeking out from behind the
       feature blocks. Pure background; the content block sits
       on top of it. */
 .lede,
@@ -90,11 +87,11 @@
 .outcome,
 .hlcard,
 footer .wrap > p:first-child{
-  box-shadow: var(--lime-offset) var(--lime-offset) 0 var(--lime);
+  box-shadow: var(--offset) var(--offset) 0 var(--cyan);
 }
 .hlcard{ transition: box-shadow .14s ease, transform .14s ease; }
 .hlcard:hover{
-  box-shadow: calc(var(--lime-offset) + 4px) calc(var(--lime-offset) + 4px) 0 var(--lime);
+  box-shadow: calc(var(--offset) + 4px) calc(var(--offset) + 4px) 0 var(--cyan);
   transform: translate(-2px,-2px);
 }
 
@@ -104,7 +101,7 @@ footer .wrap > p:first-child{
   flex:none;
   width:26px; height:9px;
   border-radius:var(--r-pill);
-  background:var(--lime);
+  background:var(--cyan);
   align-self:center;
 }
 
@@ -115,7 +112,7 @@ footer .wrap > p:first-child{
   display:block;
   width:72px; height:10px;
   border-radius:var(--r-pill);
-  background:var(--lime);
+  background:var(--cyan);
   margin-top:14px;
 }
 
@@ -127,7 +124,7 @@ footer .wrap > p:first-child{
   left:50%; bottom:-7px; transform:translateX(-50%);
   width:18px; height:4px;
   border-radius:var(--r-pill);
-  background:var(--lime);
+  background:var(--cyan);
 }
 
 /* 5. Tick above each era block in the Journey. */
@@ -138,7 +135,7 @@ footer .wrap > p:first-child{
   top:-5px; left:21px;
   width:30px; height:9px;
   border-radius:var(--r-pill);
-  background:var(--lime);
+  background:var(--cyan);
 }
 
 /* 6. Edge marker on the quote block. */
@@ -148,7 +145,7 @@ footer .wrap > p:first-child{
   position:absolute;
   left:0; top:0; bottom:0;
   width:9px;
-  background:var(--lime);
+  background:var(--cyan);
 }
 
 /* Offsets would collide inside tight grids, so keep them off
@@ -156,7 +153,7 @@ footer .wrap > p:first-child{
 .stats div, .meta div{ box-shadow:none; }
 
 @media (max-width:620px){
-  :root{ --lime-offset:5px; }
+  :root{ --offset:5px; }
 }
 @media print{
   .lede, .throughline, .outcome, .hlcard,
@@ -177,19 +174,19 @@ a:hover{ text-decoration-thickness:3px; }
 .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 18px; }
 .mono{ font-family:var(--font-mono); font-size:0.72em; letter-spacing:0.07em; text-transform:uppercase; }
 
-/* ---------- blocks on INDIGO → white ---------- */
+/* ---------- blocks on DUSTY GRAPE → white ---------- */
 .lede, .throughline, .case-head, .era-when, .outcome,
 .stats div:nth-child(1), .stats div:nth-child(4),
 .hlcard:nth-child(1), .tab[aria-selected="true"],
 footer .wrap > p:first-child{
-  background:var(--purple);
+  background:var(--grape);
   color:#fff;
 }
 .lede *, .throughline *, .case-head *, .era-when *, .outcome *,
 .stats div:nth-child(1) *, .stats div:nth-child(4) *,
 .hlcard:nth-child(1) *, footer .wrap > p:first-child *{ color:#fff; }
 
-/* Small pills that sit ON a purple block carry their own light
+/* Small pills that sit ON a grape block carry their own light
    fill, so their text must go back to black. Must come after the
    white rule above. */
 .hlcard .go,
@@ -198,7 +195,7 @@ footer .wrap > p:first-child{
 .outcome-stats div,
 .outcome-stats div *{ color:#000; }
 
-/* ---------- blocks on EMERALD / tints → black ---------- */
+/* ---------- blocks on aqua / steel / tints → black ---------- */
 .greeting, .positioning, .quote, .takeaway, .decision, .principle,
 .meta div, .hlcard:nth-child(2), .hlcard:nth-child(3),
 .stats div:nth-child(2), .stats div:nth-child(3),
@@ -219,31 +216,31 @@ footer .wrap > p:first-child{
   display:flex; align-items:center; gap:14px; flex-wrap:wrap;
 }
 .topbar .who{ font-weight:750; font-size:0.95rem; letter-spacing:-0.02em; color:var(--ink); }
-.topbar .who .dot{ color:var(--mint); }
+.topbar .who .dot{ color:var(--aqua); }
 .topbar .right{ margin-left:auto; display:flex; gap:8px; align-items:center; }
 .topbar .right a{
   text-decoration:none; font-family:var(--font-mono); font-size:0.66rem;
   letter-spacing:0.07em; text-transform:uppercase; font-weight:700;
-  background:var(--mint); border-radius:var(--r-pill); padding:7px 14px;
+  background:var(--aqua); border-radius:var(--r-pill); padding:7px 14px;
 }
-.topbar .right a:hover{ background:var(--mint-soft); }
+.topbar .right a:hover{ background:var(--aqua-soft); }
 .theme-btn{
-  background:var(--purple-pale); border:none; border-radius:var(--r-pill);
+  background:var(--ice); border:none; border-radius:var(--r-pill);
   cursor:pointer; padding:7px 14px; font-family:var(--font-mono);
   font-size:0.66rem; letter-spacing:0.07em; text-transform:uppercase; font-weight:700;
 }
-.theme-btn:hover{ background:var(--purple-soft); }
+.theme-btn:hover{ background:var(--steel); }
 
 .tabs{ max-width:var(--maxw); margin:0 auto; padding:0 18px; display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; }
 .tabs::-webkit-scrollbar{ display:none; }
 .tab{
   appearance:none; border:none; cursor:pointer; font-family:var(--font-sans);
-  font-size:0.87rem; font-weight:620; background:var(--purple-pale);
+  font-size:0.87rem; font-weight:620; background:var(--ice);
   padding:10px 18px; white-space:nowrap; border-radius:var(--r-pill);
 }
-.tab:hover{ background:var(--purple-soft); }
+.tab:hover{ background:var(--steel); }
 .tab[aria-selected="true"]{ font-weight:720; }
-.tab[aria-selected="true"]:hover{ background:var(--purple); filter:brightness(1.15); }
+.tab[aria-selected="true"]:hover{ background:var(--grape); filter:brightness(1.15); }
 .tab .n{ font-family:var(--font-mono); font-size:0.62rem; margin-right:7px; opacity:0.62; }
 
 .panel{ display:none; }
@@ -255,7 +252,7 @@ footer .wrap > p:first-child{
 .greeting{
   display:inline-block; font-family:var(--font-mono); font-size:0.7rem;
   letter-spacing:0.08em; text-transform:uppercase; font-weight:700;
-  background:var(--mint); border-radius:var(--r-pill);
+  background:var(--aqua); border-radius:var(--r-pill);
   padding:8px 17px; margin-bottom:22px;
 }
 /* name block + profile photo */
@@ -268,10 +265,10 @@ footer .wrap > p:first-child{
   flex:none; width:168px; height:168px;
   border-radius:var(--r-lg); overflow:hidden;
   background:var(--surface);
-  box-shadow: var(--lime-offset) var(--lime-offset) 0 var(--lime);
+  box-shadow: var(--offset) var(--offset) 0 var(--cyan);
 }
 .avatar img{ display:block; width:100%; height:100%; object-fit:cover; }
-.avatar-missing{ display:flex; align-items:center; justify-content:center; border:2px dashed var(--purple-soft); background:var(--purple-pale); box-shadow:none; }
+.avatar-missing{ display:flex; align-items:center; justify-content:center; border:2px dashed var(--steel); background:var(--ice); box-shadow:none; }
 @media (max-width:620px){
   .hero-top{ flex-direction:column-reverse; align-items:flex-start; gap:18px; }
   .avatar{ width:128px; height:128px; }
@@ -283,7 +280,7 @@ footer .wrap > p:first-child{
 }
 .hero .positioning{
   display:inline-block; font-size:0.97rem; font-weight:700;
-  background:var(--mint); border-radius:var(--r-pill);
+  background:var(--aqua); border-radius:var(--r-pill);
   padding:8px 17px; margin:0 0 10px;
 }
 .hero .subline{
@@ -301,17 +298,17 @@ footer .wrap > p:first-child{
 .btn{
   display:inline-flex; align-items:center; text-decoration:none; border:none;
   border-radius:var(--r-pill); padding:12px 21px; font-size:0.87rem;
-  font-weight:680; background:var(--purple-pale);
+  font-weight:680; background:var(--ice);
 }
-.btn:hover{ background:var(--purple-soft); text-decoration:none; }
-.btn.primary{ background:var(--mint); }
-.btn.primary:hover{ background:var(--mint-soft); }
+.btn:hover{ background:var(--steel); text-decoration:none; }
+.btn.primary{ background:var(--aqua); }
+.btn.primary:hover{ background:var(--aqua-soft); }
 
 /* ---------- stat blocks ---------- */
 .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:30px 0 0; }
 .stats div{ border-radius:var(--r-md); padding:21px 19px; }
-.stats div:nth-child(2){ background:var(--mint); }
-.stats div:nth-child(3){ background:var(--purple-soft); }
+.stats div:nth-child(2){ background:var(--aqua); }
+.stats div:nth-child(3){ background:var(--steel); }
 .stats .v{ font-size:1.75rem; font-weight:800; letter-spacing:-0.036em; display:block; line-height:1.04; }
 .stats .l{ display:block; margin-top:6px; font-size:0.61rem; font-weight:650; }
 @media (max-width:620px){ .stats{ grid-template-columns:1fr 1fr; } }
@@ -328,8 +325,8 @@ section{ padding:48px 0 0; }
   display:block; width:100%; text-align:left; cursor:pointer; border:none;
   font:inherit; border-radius:var(--r-lg); padding:26px 28px;
 }
-.hlcard:nth-child(2){ background:var(--mint); }
-.hlcard:nth-child(3){ background:var(--purple-soft); }
+.hlcard:nth-child(2){ background:var(--aqua); }
+.hlcard:nth-child(3){ background:var(--steel); }
 .hlcard:hover{ filter:brightness(1.08); }
 .hlcard:nth-child(2):hover, .hlcard:nth-child(3):hover{ filter:brightness(0.96); }
 .hlcard .l{ display:block; margin-bottom:10px; font-size:0.63rem; font-weight:700; }
@@ -355,7 +352,7 @@ section{ padding:48px 0 0; }
 .case-head .tag{ background:#fff; }
 .tag{
   font-family:var(--font-mono); font-size:0.61rem; letter-spacing:0.07em;
-  text-transform:uppercase; background:var(--purple-pale);
+  text-transform:uppercase; background:var(--ice);
   border:none; border-radius:var(--r-pill); padding:5px 12px; font-weight:650;
 }
 .case-toggle{
@@ -367,47 +364,47 @@ section{ padding:48px 0 0; }
 .case.open .case-body{ display:block; }
 
 .meta{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin:0 0 24px; }
-.meta div{ background:var(--mint-pale); border-radius:var(--r-sm); padding:14px 16px; }
+.meta div{ background:var(--aqua-pale); border-radius:var(--r-sm); padding:14px 16px; }
 .meta .k{ display:block; margin-bottom:4px; font-size:0.59rem; font-weight:700; }
 .meta .v{ display:block; font-size:0.87rem; font-weight:700; line-height:1.3; }
 
 .case-body h4{
   display:inline-block; font-family:var(--font-mono); font-size:0.65rem;
   letter-spacing:0.09em; text-transform:uppercase; font-weight:700;
-  background:var(--mint); border-radius:var(--r-pill);
+  background:var(--aqua); border-radius:var(--r-pill);
   padding:7px 15px; margin:30px 0 13px;
 }
 .case-body h4:first-child{ margin-top:0; }
 .case-body p{ margin:0 0 12px; color:var(--ink-2); max-width:70ch; }
 .case-body ul{ margin:0 0 12px; padding-left:20px; color:var(--ink-2); max-width:70ch; }
 .case-body li{ margin-bottom:7px; }
-.case-body li::marker{ color:var(--mint); }
+.case-body li::marker{ color:var(--aqua); }
 .case-body strong{ color:var(--ink); font-weight:720; }
 
-.quote{ background:var(--mint-soft); border-radius:var(--r-md); padding:23px 25px; margin:18px 0; }
+.quote{ background:var(--aqua-soft); border-radius:var(--r-md); padding:23px 25px; margin:18px 0; }
 .quote p{ margin:0; font-size:1.06rem; line-height:1.4; font-weight:560; }
 .quote .attr{ display:block; margin-top:12px; font-size:0.59rem; font-weight:700; }
 
-.decision{ background:var(--purple-pale); border-radius:var(--r-md); padding:20px 22px; margin-bottom:9px; }
+.decision{ background:var(--ice); border-radius:var(--r-md); padding:20px 22px; margin-bottom:9px; }
 .decision .t{ display:block; font-weight:760; margin-bottom:8px; font-size:1rem; letter-spacing:-0.018em; }
 .decision p{ margin:0; font-size:0.93rem; }
 .decision .alt{ margin-top:13px; background:#fff; border-radius:var(--r-sm); padding:12px 15px; font-size:0.87rem; }
 
 .outcome{ border-radius:var(--r-lg); padding:26px 28px; margin:20px 0 0; }
 .outcome-stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-bottom:17px; }
-.outcome-stats div{ background:var(--mint); border-radius:var(--r-sm); padding:14px 16px; }
+.outcome-stats div{ background:var(--aqua); border-radius:var(--r-sm); padding:14px 16px; }
 .outcome-stats .v{ display:block; font-size:1.44rem; font-weight:800; letter-spacing:-0.034em; line-height:1.08; }
 .outcome-stats .l{ display:block; margin-top:4px; font-size:0.57rem; font-weight:700; }
 .outcome ul{ margin:0; padding-left:20px; }
 .outcome li{ margin-bottom:8px; }
-.outcome li::marker{ color:var(--mint); }
+.outcome li::marker{ color:var(--aqua); }
 
 .status-note{ background:var(--flag-bg); border-radius:var(--r-md); padding:18px 21px; margin:18px 0; font-size:0.93rem; font-weight:560; }
 .chiprow{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
 
 /* ---------- about ---------- */
-.principle{ background:var(--purple-pale); border-radius:var(--r-md); padding:22px 25px; margin-bottom:9px; }
-.principle:nth-child(even){ background:var(--mint-pale); }
+.principle{ background:var(--ice); border-radius:var(--r-md); padding:22px 25px; margin-bottom:9px; }
+.principle:nth-child(even){ background:var(--aqua-pale); }
 .principle .t{ display:block; font-weight:760; font-size:1.07rem; margin-bottom:8px; letter-spacing:-0.024em; }
 .principle p{ margin:0; max-width:70ch; font-size:0.95rem; }
 .block p{ color:var(--ink-2); max-width:70ch; margin:0 0 13px; }
@@ -427,7 +424,7 @@ section{ padding:48px 0 0; }
 .era-what{ background:var(--surface); border-radius:var(--r-md); padding:23px 25px; }
 .era h3{ font-size:1.2rem; font-weight:770; letter-spacing:-0.03em; margin:0 0 12px; color:var(--ink); }
 .era p{ color:var(--ink-2); margin:0 0 12px; max-width:68ch; font-size:0.96rem; }
-.takeaway{ background:var(--mint-pale); border-radius:var(--r-sm); padding:17px 19px; margin-top:16px; }
+.takeaway{ background:var(--aqua-pale); border-radius:var(--r-sm); padding:17px 19px; margin-top:16px; }
 .takeaway p{ margin:0; font-size:0.94rem; }
 .takeaway .k{ display:block; margin-bottom:7px; font-size:0.59rem; font-weight:700; }
 @media (max-width:640px){ .era{ grid-template-columns:1fr; gap:9px; } }
@@ -445,7 +442,7 @@ section{ padding:48px 0 0; }
   background:var(--surface);
   border-radius:var(--r-lg);
   overflow:hidden;
-  box-shadow: var(--lime-offset) var(--lime-offset) 0 var(--lime);
+  box-shadow: var(--offset) var(--offset) 0 var(--cyan);
 }
 .shot.wide{ grid-column:span 2; }
 .shot.tall{ grid-row:span 2; }
@@ -461,11 +458,11 @@ section{ padding:48px 0 0; }
   color:var(--ink-2);
   line-height:1.45;
 }
-.shot.missing{ box-shadow:none; border:2px dashed var(--purple-soft); }
+.shot.missing{ box-shadow:none; border:2px dashed var(--steel); }
 .shot-missing{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   gap:7px; aspect-ratio:4/3; padding:18px; text-align:center;
-  background:var(--purple-pale); color:#000;
+  background:var(--ice); color:#000;
 }
 .shot-missing code{
   font-family:var(--font-mono); font-size:0.74rem;
@@ -483,7 +480,7 @@ section{ padding:48px 0 0; }
 
 .notes{ display:grid; gap:7px; margin:0 0 22px; }
 .noterow{
-  background:var(--mint-pale); color:#000;
+  background:var(--aqua-pale); color:#000;
   border-radius:var(--r-md); padding:15px 19px;
   display:grid; grid-template-columns:9rem 1fr; gap:14px; align-items:baseline;
 }
@@ -500,22 +497,23 @@ section{ padding:48px 0 0; }
    The generic `.case-body p` and `.case-body ul` rules set colour
    from --ink-2, and they out-specify the grouped block rules near
    the top of this file. That put --ink-2 on coloured blocks — black
-   on the purple outcome block in light mode (2.2:1), and near-white
-   on the mint quote block in dark mode. These re-assert the correct
+   black on the Dusty Grape outcome block in light mode, and
+   near-white on the aqua quote block in dark mode. These
+   re-assert the correct
    pairing. If you add a coloured block, add it here too. */
 
-/* white, because the block underneath is purple */
+/* white, because the block underneath is Dusty Grape */
 .case-body .outcome,
 .case-body .outcome p,
 .case-body .outcome ul,
 .case-body .outcome li,
 .case-body .outcome strong{ color:#fff; }
 
-/* ...except the mint stat tiles sitting on it */
+/* ...except the aqua stat tiles sitting on it */
 .case-body .outcome .outcome-stats div,
 .case-body .outcome .outcome-stats div *{ color:#000; }
 
-/* black, because the block underneath is mint or a pale tint */
+/* black, because the block underneath is an aqua or a pale tint */
 .case-body .quote, .case-body .quote p,
 .case-body .quote strong, .case-body .quote .attr,
 .case-body .decision, .case-body .decision p,
