@@ -386,7 +386,7 @@
       '<line class="ground" x1="8" y1="120" x2="192" y2="120"/>' +
       '<rect class="ln" x="40" y="56" width="100" height="64"/>' +
       [0,1,2,3,4,5,6,7].map(function (i) {
-        return '<rect class="' + (i % 2 ? "f-cyan" : "f-aqua") + '" x="' + (34 + 14 * i) + '" y="40" width="14" height="16"/>';
+        return '<rect class="' + (i % 2 ? "f-pink" : "f-aqua") + '" x="' + (34 + 14 * i) + '" y="40" width="14" height="16"/>';
       }).join("") +
       '<rect class="ln nofill" x="34" y="40" width="112" height="16"/>' +
       '<path class="ln nofill" d="M34 56' + [0,1,2,3,4,5,6,7].map(function () { return " q7 8 14 0"; }).join("") + '"/>' +
@@ -408,7 +408,7 @@
       '<circle class="dot" cx="44" cy="26" r="2.4"/><circle class="dot" cx="52" cy="26" r="2.4"/><circle class="dot" cx="60" cy="26" r="2.4"/>' +
       '<rect class="ln f-ice" x="70" y="22" width="108" height="8" rx="4"/>' +
       [[46,42],[95,42],[144,42],[46,84],[95,84],[144,84]].map(function (c, i) {
-        var fill = ["f-aqua","f-steel","f-ice"][i % 3];
+        var fill = ["f-aqua","f-pink","f-ice"][i % 3];
         return '<rect class="ln" x="' + c[0] + '" y="' + c[1] + '" width="38" height="34" rx="4"/>' +
                '<rect class="' + fill + '" x="' + (c[0] + 5) + '" y="' + (c[1] + 5) + '" width="28" height="15" rx="2"/>' +
                '<line class="ln" x1="' + (c[0] + 5) + '" y1="' + (c[1] + 26) + '" x2="' + (c[0] + 24) + '" y2="' + (c[1] + 26) + '"/>';
@@ -434,7 +434,7 @@
       '<circle class="ln f-aqua" cx="100" cy="70" r="18"/>' +
       '<circle class="ln f-ice" cx="100" cy="70" r="6"/>' +
       [24, 55, 85, 116].map(function (y, i) {
-        var fill = ["f-aqua","f-ice","f-steel","f-aqua"][i];
+        var fill = ["f-aqua","f-pink","f-steel","f-ice"][i];
         return '<path class="accent nofill" d="M124 70 C142 70 140 ' + y + ' 158 ' + y + '"/>' +
                '<rect class="ln ' + fill + '" x="158" y="' + (y - 10) + '" width="34" height="20" rx="4"/>' +
                '<line class="ln" x1="165" y1="' + y + '" x2="185" y2="' + y + '"/>';
@@ -629,9 +629,73 @@
     return p;
   }
 
+  /* ---------- LA sunset backdrop ----------
+     Drawn here so it stays sharp and follows light/dark mode.
+     Tall, skinny palms; a striped retro sun. Colours come from
+     the --la-* tokens in styles.css. Decorative only. */
+  function palm(x, base, h, lean, sc) {
+    const tx = x + lean, ty = base - h;
+    const wb = 11 * sc, wt = 5 * sc;
+    let d = "M" + (x - wb / 2) + " " + base +
+      " Q" + (x + lean * 0.35 - (wb + wt) / 4) + " " + (base - h / 2) + " " + (tx - wt / 2) + " " + ty +
+      " L" + (tx + wt / 2) + " " + ty +
+      " Q" + (x + lean * 0.35 + (wb + wt) / 4) + " " + (base - h / 2) + " " + (x + wb / 2) + " " + base + " Z";
+    /* dead-frond skirt under the crown — the LA giveaway */
+    let out = '<path d="' + d + '"/>' +
+      '<ellipse cx="' + tx + '" cy="' + (ty + 13 * sc) + '" rx="' + (7 * sc) + '" ry="' + (16 * sc) + '"/>';
+    [-150, -120, -92, -64, -36, -12, 12, 36, 64, 92, 120, 150].forEach(function (a) {
+      const r = a * Math.PI / 180;
+      const L = 58 * sc * (0.7 + 0.3 * Math.abs(Math.sin(r)));
+      const ex = tx + L * Math.sin(r), ey = ty - L * Math.cos(r) + L * 0.45;
+      const mx = (tx + ex) / 2, my = (ty + ey) / 2 - L * 0.28;
+      const nx = -(ey - ty) / L, ny = (ex - tx) / L, w = 7 * sc;
+      out += '<path d="M' + tx + " " + ty +
+        " Q" + (mx + nx * w) + " " + (my + ny * w) + " " + ex + " " + ey +
+        " Q" + (mx - nx * w) + " " + (my - ny * w) + " " + tx + " " + ty + ' Z"/>';
+    });
+    return out;
+  }
+
+  function laScene() {
+    const H = 400; /* horizon */
+    const stripes = [[318, 4], [342, 6], [362, 8], [380, 10], [394, 12]]
+      .map(function (s) { return '<rect class="la-gap" x="900" y="' + s[0] + '" width="360" height="' + s[1] + '"/>'; }).join("");
+    const palms = [
+      [1225, H + 8, 300, -16, 0.95],
+      [1290, H + 8, 345, 12, 1.0],
+      [1385, H + 8, 270, 30, 0.9],
+    ].map(function (p) { return palm.apply(null, p); }).join("");
+    const far = [[790, 70, 4], [828, 92, -3], [1100, 60, 3], [1150, 78, -2], [1440, 85, -4]]
+      .map(function (p) { return palm(p[0], H + 2, p[1], p[2], 0.32); }).join("");
+    return (
+      '<svg viewBox="0 0 1440 480" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="la-sky" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" class="la-s0"/><stop offset="0.38" class="la-s1"/>' +
+          '<stop offset="0.72" class="la-s2"/><stop offset="0.84" class="la-s3"/></linearGradient>' +
+        '<linearGradient id="la-sun" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" class="la-sun0"/><stop offset="1" class="la-sun1"/></linearGradient>' +
+        '<linearGradient id="la-fade" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" class="la-f0"/><stop offset="1" class="la-f1"/></linearGradient>' +
+        '<clipPath id="la-sunclip"><rect x="0" y="0" width="1440" height="' + H + '"/></clipPath>' +
+        '<clipPath id="la-disc"><circle cx="1080" cy="' + H + '" r="150"/></clipPath>' +
+      '</defs>' +
+      '<rect width="1440" height="480" fill="url(#la-sky)"/>' +
+      '<g clip-path="url(#la-sunclip)"><circle cx="1080" cy="' + H + '" r="150" fill="url(#la-sun)"/>' +
+      '<g clip-path="url(#la-disc)">' + stripes + '</g></g>' +
+      '<g class="la-far">' + far + '</g>' +
+      '<g class="la-palm">' + palms + '</g>' +
+      '<rect y="' + (H - 6) + '" width="1440" height="' + (480 - H + 6) + '" fill="url(#la-fade)"/>' +
+      '</svg>'
+    );
+  }
+
   /* ---------- build ---------- */
   function build() {
     const app = document.getElementById("app");
+    const sky = el("div", "la-scene", laScene());
+    sky.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(sky, app);
 
     /* top bar + tabs */
     const bar = el("header", "topbar");
@@ -663,6 +727,10 @@
     });
     bar.appendChild(tabsRow);
     app.appendChild(bar);
+    /* top bar is see-through over the sunset, solid once scrolled */
+    const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     app.appendChild(panelHighlights());
     app.appendChild(panelWork());
