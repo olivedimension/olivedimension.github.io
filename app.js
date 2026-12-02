@@ -676,7 +676,7 @@
     tabsRow.setAttribute("role", "tablist");
     TABS.forEach((t) => {
       const b = el("button", "tab",
-        '<span class="n">' + t.n + "</span>" + t.label);
+        t.label);
       b.type = "button";
       b.id = "tab-" + t.id;
       b.setAttribute("role", "tab");

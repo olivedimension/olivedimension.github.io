@@ -63,7 +63,7 @@ const LEDE =
   "turning integration problems that people route around into systems they can rely on.";
 
 const BIO = [
-  "I'm a Technical Project Manager at a SaaS commerce platform, and since May 2026 I've been the acting product owner for the Integration team, which had gone six months without one. I lead three engineers day to day, own quarterly planning and triage, and I'm accountable for what we ship.",
+  "I'm a Product Operations Manager at a SaaS commerce platform, and since May 2026 I've led the Integration team, which had gone six months without a product owner. I lead three engineers day to day, own quarterly planning and triage, and I'm accountable for what we ship.",
 
   "Thirteen years in eCommerce — the last four-plus building marketplace integrations — means I know what a broken product feed costs a merchant, because I spent years resolving them by hand before I was the one designing the system. That's the background I bring to product work: I know what \"correct\" looks like in this domain, which is what lets me tell when a spec, a data contract, or an AI-generated output is quietly wrong.",
 ];
@@ -680,7 +680,7 @@ const JOURNEY = {
     {
       period: "2025 – present",
       org: "Commerce (formerly Feedonomics)",
-      roles: ["Technical Project Manager", "Acting product owner, Integration team — May 2026 onward"],
+      roles: ["Technical Project Manager", "Acting product owner, Integration team — May 2026 onward", "Product Operations Manager — Nov 2026 onward"],
       heading: "Building the systems instead of working around them",
       body: [
         "I moved into program work and led the Google Merchant API migration — 5,000+ merchant accounts across three platforms, delivered four days ahead of an immovable external sunset with zero incidents.",
@@ -694,7 +694,8 @@ const JOURNEY = {
 
 /* Title fields here are the record. Keep them exact. */
 const EXPERIENCE = [
-  { title: "Technical Project Manager", note: "Acting product owner, Integration team (May 2026 – present)", org: "Commerce (formerly Feedonomics, acquired by BigCommerce)", dates: "Nov 2025 – Present" },
+  { title: "Product Operations Manager", note: "Leads the Integration team's three engineers; manages cross-domain projects", org: "Commerce (formerly Feedonomics, acquired by BigCommerce)", dates: "Nov 2026 – Present" },
+  { title: "Technical Project Manager", note: "Acting product owner, Integration team (from May 2026)", org: "Commerce (formerly Feedonomics, acquired by BigCommerce)", dates: "Nov 2025 – Nov 2026" },
   { title: "Senior Marketplace Enterprise Feed Manager", org: "Commerce (formerly Feedonomics, acquired by BigCommerce)", dates: "Mar 2024 – Nov 2025" },
   { title: "Marketplace Onboarding Feed Manager", org: "Feedonomics / BigCommerce", dates: "Mar 2023 – Mar 2024" },
   { title: "Marketplace Enterprise Feed Manager", org: "Feedonomics / BigCommerce", dates: "Nov 2021 – Mar 2023" },

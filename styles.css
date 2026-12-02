@@ -259,7 +259,6 @@ footer .wrap > p:first-child{
 .tab:hover{ background:var(--steel); }
 .tab[aria-selected="true"]{ font-weight:720; }
 .tab[aria-selected="true"]:hover{ background:var(--grape); filter:brightness(1.15); }
-.tab .n{ font-family:var(--font-mono); font-size:0.62rem; margin-right:7px; opacity:0.62; }
 
 .panel{ display:none; }
 .panel.active{ display:block; animation:fade .18s ease-out; }
