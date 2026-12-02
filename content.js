@@ -575,12 +575,16 @@ const OUTSIDE = {
       caption: "[[TODO: caption]]" },
   ],
 
-  /* Optional short list — things you're into, in your words.
-     Delete the whole `notes` block if you'd rather not have it. */
-  notes: [
-    { k: "[[TODO: label]]", v: "[[TODO: e.g. a place, a hobby, a thing you make, something you're learning]]" },
-    { k: "[[TODO: label]]", v: "[[TODO: value]]" },
-    { k: "[[TODO: label]]", v: "[[TODO: value]]" },
+  /* Interest cards, each with a small drawing. `icon` picks the
+     drawing: "lantern", "camera", "writing", "family", "manga"
+     (drawings live in app.js). `note` is optional — one line in
+     your own words; it stays hidden on the live site until written. */
+  interests: [
+    { icon: "lantern", label: "Born in China",  note: "[[TODO: optional — one line, your words]]" },
+    { icon: "camera",  label: "Photography",    note: "[[TODO: optional — one line, your words]]" },
+    { icon: "writing", label: "Writing",        note: "[[TODO: optional — one line, your words]]" },
+    { icon: "family",  label: "Mother of two",  note: "[[TODO: optional — one line, your words]]" },
+    { icon: "manga",   label: "Anime nerd",     note: "[[TODO: optional — one line, your words]]" },
   ],
 
   closer: "[[TODO: OPTIONAL — one closing line, or delete this field entirely.]]",

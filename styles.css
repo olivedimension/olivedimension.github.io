@@ -665,3 +665,23 @@ a:hover{ text-decoration-color:var(--pink); }
   .panel > section:first-child{ padding-top:150px; }
 }
 @media print{ .la-scene{ display:none; } }
+
+/* ---------- Outside Work: interest cards ---------- */
+.interests{
+  list-style:none; margin:0 0 32px; padding:0;
+  display:grid; grid-template-columns:repeat(5,1fr); gap:10px;
+}
+.interest{
+  background:var(--surface); color:var(--ink);
+  border-radius:var(--r-lg); padding:14px 14px 18px;
+  transition:box-shadow .14s ease, transform .14s ease;
+}
+.interest:hover{
+  box-shadow: var(--offset) var(--offset) 0 var(--pink);
+  transform:translate(-2px,-2px);
+}
+.interest-art{ margin-bottom:14px; padding:10px; }
+.interest h3{ font-size:1rem; font-weight:760; letter-spacing:-0.02em; margin:0 4px; line-height:1.25; }
+.interest p{ margin:6px 4px 0; font-size:0.88rem; color:var(--ink-2); }
+@media (max-width:900px){ .interests{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:560px){ .interests{ grid-template-columns:repeat(2,1fr); } }
