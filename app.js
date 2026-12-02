@@ -514,16 +514,31 @@
      Same line style as the journey drawings: 120×100, strokes in
      currentColor, fills from the palette. Original, generic art. */
   const HOBBY_ART = {
-    lantern:
-      '<svg viewBox="0 0 120 100" aria-hidden="true">' +
-      '<line class="ln" x1="60" y1="4" x2="60" y2="16"/>' +
-      '<rect class="ln f-cyan" x="47" y="16" width="26" height="7" rx="2"/>' +
-      '<ellipse class="ln f-pink" cx="60" cy="48" rx="31" ry="26"/>' +
-      '<ellipse class="ln nofill" cx="60" cy="48" rx="15" ry="26"/>' +
-      '<line class="ln" x1="60" y1="22" x2="60" y2="74"/>' +
-      '<rect class="ln f-cyan" x="49" y="72" width="22" height="7" rx="2"/>' +
-      '<line class="ln" x1="55" y1="79" x2="54" y2="94"/><line class="ln" x1="60" y1="79" x2="60" y2="96"/><line class="ln" x1="65" y1="79" x2="66" y2="94"/>' +
-      '</svg>',
+    /* National flag of China: red field, one large star and four
+       small stars on a 30×20 grid; each small star points at the
+       large star's centre. */
+    flag: (function () {
+      var X = 30, Y = 16, U = 2.6; /* flag origin and grid unit */
+      function star(cx, cy, r, toward) {
+        var a0 = toward == null ? -Math.PI / 2
+          : Math.atan2(toward[1] - cy, toward[0] - cx);
+        var pts = [];
+        for (var i = 0; i < 10; i++) {
+          var rr = i % 2 ? r * 0.382 : r, ang = a0 + i * Math.PI / 5;
+          pts.push((X + (cx + rr * Math.cos(ang)) * U).toFixed(2) + "," + (Y + (cy + rr * Math.sin(ang)) * U).toFixed(2));
+        }
+        return '<polygon class="cn-star" points="' + pts.join(" ") + '"/>';
+      }
+      var big = [5, 5];
+      return '<svg viewBox="0 0 120 100" aria-hidden="true">' +
+        '<line class="ln" x1="' + (X - 2) + '" y1="10" x2="' + (X - 2) + '" y2="94"/>' +
+        '<circle class="ln f-ice" cx="' + (X - 2) + '" cy="9" r="3"/>' +
+        '<rect class="cn-red" x="' + X + '" y="' + Y + '" width="' + (30 * U) + '" height="' + (20 * U) + '"/>' +
+        star(5, 5, 3, null) +
+        star(10, 2, 1, big) + star(12, 4, 1, big) + star(12, 7, 1, big) + star(10, 9, 1, big) +
+        '<rect class="ln nofill" x="' + X + '" y="' + Y + '" width="' + (30 * U) + '" height="' + (20 * U) + '"/>' +
+        '</svg>';
+    })(),
 
     camera:
       '<svg viewBox="0 0 120 100" aria-hidden="true">' +

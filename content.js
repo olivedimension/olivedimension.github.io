@@ -547,7 +547,7 @@ const ABOUT = {
 const OUTSIDE = {
   heading: "Outside work",
 
-  intro: "[[TODO: INTRO — two or three sentences in your own voice about who you are away from the job. Not a list of hobbies — the thing someone would actually remember about you. Write it the way you'd say it out loud.]]",
+  intro: "I was born in China and now live in Los Angeles, where I'm raising two kids. Outside of work you'll usually find me behind a camera or writing — and, given half a chance, talking about anime.",
 
   /* Empty slots until real photos go in. Replace each src with a
      filename, e.g. "images/hiking.jpg". On the live site, a slot
@@ -576,11 +576,11 @@ const OUTSIDE = {
   ],
 
   /* Interest cards, each with a small drawing. `icon` picks the
-     drawing: "lantern", "camera", "writing", "family", "manga"
+     drawing: "flag", "camera", "writing", "family", "manga"
      (drawings live in app.js). `note` is optional — one line in
      your own words; it stays hidden on the live site until written. */
   interests: [
-    { icon: "lantern", label: "Born in China",  note: "[[TODO: optional — one line, your words]]" },
+    { icon: "flag",    label: "Born in China",  note: "[[TODO: optional — one line, your words]]" },
     { icon: "camera",  label: "Photography",    note: "[[TODO: optional — one line, your words]]" },
     { icon: "writing", label: "Writing",        note: "[[TODO: optional — one line, your words]]" },
     { icon: "family",  label: "Mother of two",  note: "[[TODO: optional — one line, your words]]" },

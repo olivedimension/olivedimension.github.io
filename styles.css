@@ -681,6 +681,9 @@ a:hover{ text-decoration-color:var(--pink); }
   transform:translate(-2px,-2px);
 }
 .interest-art{ margin-bottom:14px; padding:10px; }
+/* flag colours are the flag's own, not the site palette */
+.path-art .cn-red{ fill:#DE2910; }
+.path-art .cn-star{ fill:#FFDE00; }
 .interest h3{ font-size:1rem; font-weight:760; letter-spacing:-0.02em; margin:0 4px; line-height:1.25; }
 .interest p{ margin:6px 4px 0; font-size:0.88rem; color:var(--ink-2); }
 @media (max-width:900px){ .interests{ grid-template-columns:repeat(3,1fr); } }
