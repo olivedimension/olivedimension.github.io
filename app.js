@@ -262,7 +262,7 @@
     if (variant.greeting) text.appendChild(el("p", "greeting", mark(variant.greeting)));
     if (PROFILE.title) text.appendChild(el("p", "title-pill", mark(PROFILE.title)));
     /* one line on desktop; the break only applies on phones */
-    text.appendChild(el("h1", null, breakLast(PROFILE.name).replace("<br>", ' <br class="name-br">')));
+    text.appendChild(el("h1", null, breakLast(PROFILE.name).replace("<br>", ' <br class="m-br">')));
     text.appendChild(el("p", "hero-lede", mark(variant.lede || LEDE)));
     const cta = el("div", "hero-cta");
     cta.innerHTML =
@@ -360,7 +360,7 @@
     p.id = "panel-work";
 
     const head = el("section", "page-head wrap");
-    head.appendChild(el("h1", null, "Selected<br>work"));
+    head.appendChild(el("h1", null, 'Selected <br class="m-br">work'));
     head.appendChild(el("p", null, cap(word(ordered.length)) + " case studies. Open any one for the short version."));
     p.appendChild(head);
 
