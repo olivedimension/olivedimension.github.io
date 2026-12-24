@@ -1,6 +1,6 @@
 # olivedimension.github.io
 
-Personal site for **Olive Liu** — Technical Product Manager working on platform and API integrations: marketplace, ads, and catalog data syndication in eCommerce SaaS.
+Personal site for **Olive Liu** — Product Operations Manager in Los Angeles, working on platform and API integrations: marketplace, ads, and catalog data syndication in eCommerce SaaS.
 
 Live at **https://olivedimension.github.io**
 
@@ -15,7 +15,8 @@ index.html     page shell
 content.js     all content, as structured data
 styles.css     design tokens and layout
 app.js         renders the page from content.js
-images/        photography (create this folder when adding photos)
+images/        profile photo
+fonts/         Bricolage Grotesque (headings), SIL Open Font License
 ```
 
 ### Content as data
@@ -34,7 +35,7 @@ A variant may only reorder, select, and re-word content that already exists in t
 
 ### Accessibility
 
-Every text-on-color pairing in the design is contrast-checked against WCAG AA and documented in the palette block at the top of `styles.css`. The lowest ratio on the page is 9.5:1 against a 4.5:1 requirement.
+Every text-on-color pairing is checked against WCAG AA (4.5:1 for body text) in light and dark mode; the rules are documented at the top of `styles.css`. Accordions are real buttons with `aria-expanded`, and the scrolling channel strip stops for visitors who ask for reduced motion.
 
 ---
 

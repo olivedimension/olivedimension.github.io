@@ -35,9 +35,14 @@ const DRAFT_MODE = "auto";
 ------------------------------------------------------------ */
 const PROFILE = {
   name: "Olive Liu",
-  // Positioning line. Deliberately NOT a title claim — your title of
-  // record is Technical Project Manager and it stays exact in the
-  // experience section below. This matches your LinkedIn headline.
+  // Shown in the tilted pill above your name on Highlights, and in
+  // the browser tab title. Your official title.
+  title: "Product Operations Manager",
+  // The pink circle next to your photo. Keep it in step with the
+  // years claim in About Me.
+  badge: "13 years in eCommerce",
+  // Older positioning line — no longer shown on the page; kept so
+  // the September wording isn't lost.
   positioning: "Technical Product Manager — Platform & API Integrations",
   subline: "Marketplace, Ads & Catalog Data Syndication · eCommerce SaaS",
   location: "Los Angeles, CA",
@@ -60,8 +65,11 @@ const PROFILE = {
 };
 
 const LEDE =
-  "I work where product data, marketplace APIs, and merchant outcomes intersect — " +
-  "turning integration problems that people route around into systems they can rely on.";
+  "I turn integration problems that people route around into systems they can rely on.";
+
+/* The scrolling strip of channels under the hero. Every name here
+   is also in your Channels skills below. */
+const MARQUEE = ["Amazon", "Walmart", "eBay", "TikTok Shop", "Target", "Google", "Shopify", "Mirakl", "Meta"];
 
 const BIO = [
   "I'm a Product Operations Manager at a SaaS commerce platform, and since May 2026 I've led the Integration team, which had gone six months without a product owner. I lead three engineers day to day, own quarterly planning and triage, and I'm accountable for what we ship.",
@@ -118,9 +126,10 @@ const CASE_STUDIES = [
   /* ---------- 01 ---------- */
   {
     id: "error-framework",
+    short: "Five channels, one way to read an error",
     kicker: "Product definition",
     title: "Marketplace Error Interpretation Framework",
-    summary: "Marketplace errors are written for machines. Users stopped trusting them and validated externally before acting. I rebuilt the layer that explains them.",
+    summary: "Marketplace errors are written for machines, so users stopped trusting them and checked elsewhere before acting. I rebuilt the layer that explains them: one taxonomy, the exact field that failed, and a recommended next step.",
     tags: ["product", "platform", "data", "discovery", "ai"],
     meta: [
       { k: "Role",     v: "Product owner — discovery through delivery" },
@@ -188,6 +197,7 @@ const CASE_STUDIES = [
   /* ---------- 02 ---------- */
   {
     id: "channel-reporting",
+    short: "Shipped Q2 through Q3 2026",
     kicker: "Data platform product",
     title: "Channel Integration Reporting",
     summary: "Ads performance and marketplace settlement reporting, delivered to merchants and to internal platform teams. The product my team shipped while I led it.",
@@ -240,6 +250,7 @@ const CASE_STUDIES = [
   /* ---------- 03 ---------- */
   {
     id: "localfind",
+    short: "From pilot to sellable offering",
     kicker: "Zero to one",
     title: "Walmart LocalFind / BYOD Syndication",
     summary: "A nationwide pilot with no existing pathway, a partner still shaping requirements, and an aggressive window. It became a sellable offering.",
@@ -283,6 +294,7 @@ const CASE_STUDIES = [
   /* ---------- 04 ---------- */
   {
     id: "google-mapi",
+    short: "5,000+ accounts, four days early",
     kicker: "Program leadership",
     title: "Google Merchant API Migration",
     summary: "An immovable external deadline, thousands of merchant feeds across three platforms, and early ambiguity in the partner's own requirements. Delivered four days early with zero incidents.",
@@ -353,6 +365,7 @@ const CASE_STUDIES = [
   /* ---------- 05 ---------- */
   {
     id: "walmart-oauth",
+    short: "100+ clients, zero critical outages",
     kicker: "Platform migration",
     title: "Walmart Marketplace OAuth 2.0 Migration",
     summary: "Moving 100+ clients off legacy authentication while order, inventory, and feed operations kept running — against partially undocumented partner behavior.",
@@ -392,6 +405,7 @@ const CASE_STUDIES = [
   /* ---------- 06 ---------- */
   {
     id: "shopify-tokens",
+    short: "10 weeks cut to 7",
     kicker: "Partner compliance",
     title: "Shopify App Compliance & Token Ownership Audit",
     summary: "500+ API tokens with unclear ownership, a legacy app to sunset, and a compliance deadline. Cut the migration timeline by three weeks.",
@@ -434,6 +448,7 @@ const CASE_STUDIES = [
      live site and highlighted when you open the files locally. */
   {
     id: "ie-autoclosure",
+    short: "Deduplicated tickets that close when the error resolves",
     kicker: "Ops efficiency",
     title: "I/E Autoclosure: Import & Export Alert Tickets",
     summary: "Import and export alerts reached the global ops team as duplicate Zoho tickets through an email path. Creating them through the API instead deduplicates tickets and auto-closes the ones whose errors resolve on their own, so ops and support can focus on the real errors.",
@@ -491,9 +506,12 @@ const SKILLS = [
 ------------------------------------------------------------ */
 
 const ABOUT = {
+  // One line under the "About me" heading.
+  subtitle: "Product Operations Manager, based in Los Angeles.",
   intro: [
-    "I'm a Technical Project Manager at a SaaS commerce platform, and since May 2026 I've been the acting product owner for the Integration team, which had gone six months without one. I lead three engineers day to day, own quarterly planning and triage, and I'm accountable for what we ship.",
-    "Thirteen years in eCommerce — the last four-plus building marketplace integrations — means I know what a broken product feed costs a merchant, because I spent years resolving them by hand before I was the one designing the system. That's the background I bring to product work: I know what \"correct\" looks like in this domain, which is what lets me tell when a spec, a data contract, or an AI-generated output is quietly wrong.",
+    "I lead the Integration team's three engineers, own quarterly planning and triage, manage cross-domain projects, and I'm accountable for what we ship.",
+    "Thirteen years in eCommerce, the last four-plus building marketplace integrations. I spent years fixing broken feeds by hand before I designed the systems, so I can tell when a spec, a data contract or an AI output is quietly wrong.",
+    "Years of client-facing technical implementation taught me how to scope technical work, resolve conflicts, and make the trade-offs that matter: a short-term fix or a long-term solution, a custom build or one that scales.",
   ],
 
   /* Each of these is drawn from a real decision you made and
@@ -520,21 +538,18 @@ const ABOUT = {
 /* ------------------------------------------------------------
    CONTACT SECTION — about you outside work
    ------------------------------------------------------------
-   Shown at the bottom of every tab, above your contact links.
-   `intro` is the paragraph; `interests` are the illustrated cards.
-   `icon` picks the drawing: "flag", "camera", "family", "manga"
-   (drawings live in app.js). `note` is optional — one line in
-   your own words; it stays hidden on the live site until written.
+   The purple Contact band at the end of About Me: `intro` is the
+   paragraph, `interests` are the tilted chips under it.
 ------------------------------------------------------------ */
 
 const OUTSIDE = {
-  intro: "I was born in China and now live in Los Angeles, where I'm raising two kids. Outside of work you'll usually find me behind a camera — and, given half a chance, talking about anime.",
+  intro: "I was born in China and now live in Los Angeles, where I'm raising two kids. Outside work you'll find me behind a camera, or talking about anime.",
 
   interests: [
-    { icon: "flag",    label: "Born in China",  note: "[[TODO: optional — one line, your words]]" },
-    { icon: "camera",  label: "Photography",    note: "[[TODO: optional — one line, your words]]" },
-    { icon: "family",  label: "Mother of two",  note: "[[TODO: optional — one line, your words]]" },
-    { icon: "manga",   label: "Anime nerd",     note: "[[TODO: optional — one line, your words]]" },
+    { label: "Born in China" },
+    { label: "Photography" },
+    { label: "Mother of two" },
+    { label: "Anime nerd" },
   ],
 };
 
@@ -552,6 +567,7 @@ const OUTSIDE = {
 
 const JOURNEY_MAP = {
   heading: "My eCommerce journey",
+  intro: "From buying and merchandising, to selling on marketplaces, to building the feeds behind them.",
   stages: [
     {
       art: "store",
