@@ -448,37 +448,44 @@ const CASE_STUDIES = [
      live site and highlighted when you open the files locally. */
   {
     id: "ie-autoclosure",
-    short: "Deduplicated tickets that close when the error resolves",
-    kicker: "Ops efficiency",
+    short: "Saves about 30% of the support team's time",
+    kicker: "Ops automation",
     title: "I/E Autoclosure: Import & Export Alert Tickets",
-    summary: "Import and export alerts reached the global ops team as duplicate Zoho tickets through an email path. Creating them through the API instead deduplicates tickets and auto-closes the ones whose errors resolve on their own, so ops and support can focus on the real errors.",
-    tags: ["platform", "api", "scale"],
+    summary: "Import and export alerts reached ops and support as duplicate Zoho tickets through an email path, and much of the follow-up was manual. I led the move to an API workflow that deduplicates tickets and automates status checks, status updates and closing. It already saves about 30% of the support team's time, so they can focus on the real errors.",
+    tags: ["platform", "api", "automation", "scale"],
     meta: [
-      { k: "Role",     v: "[[TODO: your role — what you owned]]" },
+      { k: "Role",     v: "Led end to end — problem, solution, rollout to GA" },
       { k: "Users",    v: "Global ops and support teams; clients subscribed to alerts" },
+      { k: "Result",   v: "~30% of support-team time saved" },
       { k: "Scale",    v: "3,000+ accounts" },
       { k: "Status",   v: "Going GA" },
       { k: "Timeline", v: "[[TODO: start date]]" },
     ],
     body: [
       { t: "h", text: "The problem" },
-      { t: "p", text: "Imports and exports raise alerts when something goes wrong. Those alerts became tickets in Zoho through an email path, and that path created duplicate tickets. The result was too much noise for the global ops team to focus on the issues that actually needed resolving." },
+      { t: "p", text: "Imports and exports raise alerts when something goes wrong. Those alerts became tickets in Zoho through an email path. The email path created duplicate tickets, and much of the follow-up — checking status, updating tickets, closing them — was done by hand. The manual work and the noise kept the global ops and support teams from focusing on the issues that actually needed resolving." },
 
-      { t: "p", text: "[[TODO: what you owned on this — e.g. scoping, requirements, rollout. Use your own verbs; don't write 'led' unless you did.]]" },
+      { t: "h", text: "What I did" },
+      { t: "p", text: "I led the project end to end: defining the problem and the solution, and driving it to GA." },
 
       { t: "h", text: "The change" },
+      { t: "p", text: "The core decision was to move ticketing off the email path and onto an API workflow. Once tickets are created through the API, the follow-up can be automated." },
       { t: "ul", items: [
         "<strong>Create tickets through the API</strong> instead of the email path.",
         "<strong>Deduplicate</strong> tickets.",
+        "<strong>Automate status checks and status updates.</strong>",
         "<strong>Auto-close</strong> a ticket when its error resolves on its own.",
       ]},
 
-      { t: "h", text: "Who it helps" },
-      { t: "ul", items: [
-        "<strong>Ops and support</strong> are left with the real errors to work on, not the noise.",
-        "<strong>Clients who subscribe to the alerts</strong> get better communication.",
-        "[[TODO: anything measured so far — e.g. ticket volume or duplicates before vs after, from a pilot or beta]]",
-      ]},
+      { t: "outcome",
+        stats: [
+          { value: "~30%",   label: "Support-team time saved" },
+          { value: "3,000+", label: "Accounts in GA scope" },
+        ],
+        items: [
+          "<strong>Ops and support</strong> are left with the real errors to work on, not the noise.",
+          "<strong>Clients who subscribe to the alerts</strong> get better communication.",
+        ]},
 
       { t: "status", text: "In the process of going GA. The rollout covers 3,000+ accounts." },
     ],
@@ -703,7 +710,7 @@ const VARIANTS = {
 
   // Shown when no ?for= is present.
   default: {
-    order: ["error-framework", "channel-reporting", "localfind", "google-mapi", "walmart-oauth", "shopify-tokens"],
+    order: ["error-framework", "google-mapi", "ie-autoclosure", "channel-reporting", "localfind", "walmart-oauth", "shopify-tokens"],
   },
 
   // Worked example — copy this block, rename the key, edit.
