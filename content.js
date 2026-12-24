@@ -90,7 +90,7 @@ const STATS = [
 const HIGHLIGHTS = [
   { goto: "error-framework",
     label: "AI-assisted product I defined and shipped",
-    text: "Rebuilt the layer that explains marketplace errors — categorization, attribute-level parsing, and recommended actions — and extended it to more channels as they roll out." },
+    text: "Rebuilt the layer that explains marketplace errors — categorization, attribute-level parsing, and recommended actions — shipped on six channels, with more rolling out." },
   { goto: "ie-autoclosure",
     label: "Automation I led end to end",
     text: "Moved import/export alert ticketing from an email path to an API workflow that dedupes, updates and closes tickets automatically — about 30% of the support team's time saved." },
@@ -129,7 +129,7 @@ const CASE_STUDIES = [
     short: "One way to read errors across channels — AI\u2011assisted, human\u2011verified",
     kicker: "Product definition",
     title: "Marketplace Error Interpretation Framework",
-    summary: "Marketplace errors are written for machines, so users stopped trusting them and checked elsewhere before acting. I rebuilt the layer that explains them: one taxonomy, the exact field that failed, and a recommended next step. I used AI to analyze and draft the framework, then QA'd and corrected it myself so the output could be trusted. The same framework is now rolling out to more channels.",
+    summary: "Marketplace errors are written for machines, so users stopped trusting them and checked elsewhere before acting. I rebuilt the layer that explains them: one taxonomy, the exact field that failed, and a recommended next step. I used AI to analyze and draft the framework, then QA'd and corrected it myself so the output could be trusted. It's live on six channels, with more rolling out.",
     tags: ["product", "platform", "data", "discovery", "ai"],
     meta: [
       { k: "Role",     v: "Product owner — discovery through delivery" },
@@ -170,13 +170,13 @@ const CASE_STUDIES = [
 
       { t: "h", text: "What shipped" },
       { t: "ul", items: [
-        "<strong>Error code categorization</strong> across every supported channel, replacing per-channel idiosyncratic codes with one taxonomy.",
+        "<strong>Error code categorization</strong> across the six channels it's live on, replacing per-channel idiosyncratic codes with one taxonomy.",
         "<strong>Attribute-level parsing</strong> — the specific misaligned fields are extracted from the raw error and surfaced directly, so a user sees <em>which</em> attribute failed rather than that something did.",
         "<strong>An interpretation library</strong> in a unified format converting each channel's error into a human-readable explanation plus a recommended action.",
         "<strong>Inline help</strong> — channel-hosted help articles crawled and surfaced next to the error, removing the round trip to external documentation.",
         "<strong>A front-end workflow</strong> built in partnership with a front-end engineer.",
       ]},
-      { t: "tags", items: ["Amazon", "Walmart", "eBay", "TikTok", "Target", "Google — in progress"] },
+      { t: "tags", items: ["Amazon", "Walmart", "eBay", "TikTok", "Target", "Google"] },
 
       { t: "h", text: "How it was built — AI with a human correction loop" },
       { t: "p", text: "I used AI to run the analysis, prioritize the error set, and generate a framework that could be applied across channels rather than rebuilt per channel. The framework is only as good as its quality gate, so I owned that gate personally." },
@@ -659,7 +659,7 @@ const JOURNEY = {
       heading: "Building the systems instead of working around them",
       body: [
         "I moved into program work and led the Google Merchant API migration — 5,000+ merchant accounts across three platforms, delivered four days ahead of an immovable external sunset with zero incidents.",
-        "In early 2026 I started the discovery work that became the error interpretation framework, and in May I took over product ownership of the Integration team. Since then the team has shipped ads performance reporting and marketplace settlement reporting, and the error framework has gone from workshops to a built system.",
+        "In early 2026 I started the discovery work that became the error interpretation framework, and in May I took over product ownership of the Integration team. Since then the team has shipped ads performance reporting and marketplace settlement reporting, and the error framework has gone from workshops to a system live on six channels.",
       ],
       takeaway: "The product work came first and the team followed. I wasn't handed a product role — I started solving a product problem and the ownership caught up to it.",
     },
