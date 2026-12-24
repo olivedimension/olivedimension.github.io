@@ -261,7 +261,8 @@
     const text = el("div", "hero-text");
     if (variant.greeting) text.appendChild(el("p", "greeting", mark(variant.greeting)));
     if (PROFILE.title) text.appendChild(el("p", "title-pill", mark(PROFILE.title)));
-    text.appendChild(el("h1", null, breakLast(PROFILE.name)));
+    /* one line on desktop; the break only applies on phones */
+    text.appendChild(el("h1", null, breakLast(PROFILE.name).replace("<br>", ' <br class="name-br">')));
     text.appendChild(el("p", "hero-lede", mark(variant.lede || LEDE)));
     const cta = el("div", "hero-cta");
     cta.innerHTML =
