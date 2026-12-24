@@ -89,7 +89,7 @@ const STATS = [
    clicking the card jumps to the Work tab and opens it. */
 const HIGHLIGHTS = [
   { goto: "error-framework",
-    label: "AI-assisted product I defined",
+    label: "AI-assisted product I defined and shipped",
     text: "Rebuilt the layer that explains marketplace errors — categorization, attribute-level parsing, and recommended actions — and extended it to more channels as they roll out." },
   { goto: "ie-autoclosure",
     label: "Automation I led end to end",
