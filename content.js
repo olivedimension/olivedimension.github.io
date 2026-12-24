@@ -80,7 +80,7 @@ const BIO = [
 /* Headline stats. Keep these to things that are confirmed and checkable. */
 const STATS = [
   { value: "5,000+", label: "Merchant accounts migrated" },
-  { value: "5",      label: "Marketplace channels shipped" },
+  { value: "~30%",   label: "Support-team time saved" },
   { value: "1,000+", label: "Retail stores launched" },
   { value: "Zero",   label: "Client-facing outages" },
 ];
@@ -89,8 +89,8 @@ const STATS = [
    clicking the card jumps to the Work tab and opens it. */
 const HIGHLIGHTS = [
   { goto: "error-framework",
-    label: "Product I defined and shipped",
-    text: "Rebuilt the layer that explains marketplace errors — categorization, attribute-level parsing, and recommended actions across five channels." },
+    label: "AI-assisted product I defined",
+    text: "Rebuilt the layer that explains marketplace errors — categorization, attribute-level parsing, and recommended actions — and extended it to more channels as they roll out." },
   { goto: "ie-autoclosure",
     label: "Automation I led end to end",
     text: "Moved import/export alert ticketing from an email path to an API workflow that dedupes, updates and closes tickets automatically — about 30% of the support team's time saved." },
@@ -126,10 +126,10 @@ const CASE_STUDIES = [
   /* ---------- 01 ---------- */
   {
     id: "error-framework",
-    short: "Five channels, one way to read an error",
+    short: "One way to read errors across channels — AI\u2011assisted, human\u2011verified",
     kicker: "Product definition",
     title: "Marketplace Error Interpretation Framework",
-    summary: "Marketplace errors are written for machines, so users stopped trusting them and checked elsewhere before acting. I rebuilt the layer that explains them: one taxonomy, the exact field that failed, and a recommended next step.",
+    summary: "Marketplace errors are written for machines, so users stopped trusting them and checked elsewhere before acting. I rebuilt the layer that explains them: one taxonomy, the exact field that failed, and a recommended next step. I used AI to analyze and draft the framework, then QA'd and corrected it myself so the output could be trusted. The same framework is now rolling out to more channels.",
     tags: ["product", "platform", "data", "discovery", "ai"],
     meta: [
       { k: "Role",     v: "Product owner — discovery through delivery" },
